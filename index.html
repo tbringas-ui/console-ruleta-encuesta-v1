@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Console by Nippy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#3880f5;--blue-h:#1a63e0;--blue-s:rgba(56,128,245,.10);--blue-b:rgba(56,128,245,.22);
+  --green:#16a34a;--green-s:rgba(22,163,74,.10);--green-b:rgba(22,163,74,.22);
+  --red:#dc2626;--red-s:rgba(220,38,38,.10);--red-b:rgba(220,38,38,.22);
+  --amber:#d97706;--amber-s:rgba(217,119,6,.10);--amber-b:rgba(217,119,6,.22);
+  --purple:#7c3aed;--purple-s:rgba(124,58,237,.10);--purple-b:rgba(124,58,237,.22);
+  --bg:#f5f5f5;--surf:#fff;--sun:#ebebeb;
+  --bd1:#e8e8ea;--bd2:#d0d0d2;--bd3:#a0a0a6;
+  --t1:#0A0A0A;--t2:#74747a;--t3:#a0a0a6;--t4:#d0d0d2;
+  --r-sm:6px;--r-md:10px;--r-lg:12px;--r-xl:16px;--r-pill:9999px;
+  --sans:'Figtree',sans-serif;--mono:'JetBrains Mono',monospace;
+  --dur:150ms;--ease:cubic-bezier(.16,1,.3,1);
+  --suc:#16a34a;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--t1);font-size:14px;line-height:1.5;display:flex;min-height:100vh;overflow-x:hidden}
+
+/* SIDEBAR */
+.sb{width:220px;min-width:220px;background:var(--surf);border-right:.5px solid var(--bd1);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;position:fixed;top:0;left:0;bottom:0;z-index:20}
+.sb-hd{padding:18px 16px 14px;border-bottom:.5px solid var(--bd1)}
+.sb-logo{display:block;height:14px;width:auto}
+.sb-cta{margin:12px 12px 4px;display:flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 12px;background:var(--blue);color:#fff;font-family:var(--sans);font-size:12px;font-weight:700;border:none;border-radius:var(--r-md);cursor:pointer;transition:background var(--dur);text-decoration:none}
+.sb-cta:hover{background:var(--blue-h)}
+.sb-nav{flex:1;overflow-y:auto;padding:10px 0 12px}
+.sb-gl{padding:10px 16px 4px;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3)}
+.sb-it{display:flex;align-items:center;gap:8px;padding:6px 16px 6px 18px;font-size:13px;font-weight:500;color:var(--t2);cursor:pointer;transition:all var(--dur);text-decoration:none;border-left:2px solid transparent}
+.sb-it:hover{color:var(--t1);background:var(--sun)}
+.sb-it.on{color:var(--t1);background:var(--blue-s);border-left-color:var(--blue);font-weight:600}
+.sb-dot{width:4px;height:4px;border-radius:50%;background:var(--t3);flex-shrink:0;transition:background var(--dur)}
+.sb-it.on .sb-dot{background:var(--blue)}
+.sb-it:hover .sb-dot{background:var(--t2)}
+.sb-div{height:.5px;background:var(--bd1);margin:6px 16px}
+.sb-agent{margin:0 10px;border:.5px solid var(--purple-b);border-radius:var(--r-lg);background:var(--purple-s);padding:10px 12px;cursor:pointer;transition:background var(--dur),border-color var(--dur)}
+.sb-agent:hover{background:rgba(124,58,237,.15);border-color:var(--purple)}
+.sb-agent-top{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.sb-agent-icon{width:22px;height:22px;border-radius:var(--r-sm);background:var(--purple-b);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-agent-icon svg{stroke:var(--purple)}
+.sb-agent-name{font-size:12px;font-weight:700;color:var(--purple)}
+.sb-agent-sub{font-size:10px;color:var(--t3);padding-left:30px}
+.sb-ft{padding:12px 14px;border-top:.5px solid var(--bd1);display:flex;flex-direction:column;gap:10px}
+.sb-user{display:flex;align-items:center;gap:8px;cursor:pointer;border-radius:var(--r-md);padding:4px;transition:background var(--dur)}
+.sb-user:hover{background:var(--sun)}
+.sb-av{width:28px;height:28px;border-radius:50%;background:var(--blue-s);border:.5px solid var(--blue-b);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--blue);flex-shrink:0}
+.sb-un{font-size:12px;font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-ue{font-size:10px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* MAIN */
+.main{margin-left:220px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{height:48px;background:var(--bg);border-bottom:.5px solid var(--bd1);display:flex;align-items:center;padding:0 24px;gap:8px;position:sticky;top:0;z-index:10}
+.bc{font-size:13px;color:var(--t3);cursor:pointer;text-decoration:none}
+.bc:hover{color:var(--t1)}
+.bc.cur{color:var(--t1);font-weight:600;cursor:default}
+.bc-sep{font-size:13px;color:var(--t4);margin:0 2px}
+.topbar-brand{margin-left:auto;font-size:12px;color:var(--t4)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+
+/* VIEWS */
+.view{display:none;flex-direction:column;flex:1}
+.view.active{display:flex}
+
+/* PAGE */
+.page{padding:24px}
+
+/* KPIs */
+.kpi-row{display:grid;gap:12px;margin-bottom:24px}
+.kpi-row-3{grid-template-columns:repeat(3,1fr)}
+.kpi{background:var(--surf);border:.5px solid var(--bd1);border-radius:var(--r-lg);padding:14px 16px;cursor:pointer;transition:border-color var(--dur),background var(--dur)}
+.kpi:hover{border-color:var(--bd2)}
+.kpi.on{border-color:var(--blue);background:var(--blue-s)}
+.kpi-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:8px}
+.kpi.on .kpi-label{color:var(--blue)}
+.kpi-val{font-family:var(--mono);font-size:26px;font-weight:500;color:var(--t1);line-height:1}
+
+/* TOOLBAR */
+.toolbar{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab-group{display:flex;background:var(--surf);border:.5px solid var(--bd1);border-radius:var(--r-md);overflow:hidden;flex-shrink:0}
+.tab{padding:0 14px;height:34px;display:flex;align-items:center;font-size:13px;font-weight:500;color:var(--t2);cursor:pointer;border-right:.5px solid var(--bd1);transition:background var(--dur),color var(--dur);white-space:nowrap;user-select:none}
+.tab:last-child{border-right:none}
+.tab:hover{background:var(--sun)}
+.tab.active{background:var(--blue-s);color:var(--blue);font-weight:600}
+.tab-count{font-size:10px;font-weight:700;font-family:var(--mono);background:var(--sun);border-radius:var(--r-pill);padding:1px 6px;margin-left:5px;color:var(--t3)}
+.tab.active .tab-count{background:var(--blue-b);color:var(--blue)}
+.toolbar-gap{flex:1}
+.btn-s{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;border:.5px solid var(--bd2);border-radius:var(--r-md);font-size:13px;font-weight:700;color:var(--t1);background:var(--surf);cursor:pointer;transition:border-color var(--dur),background var(--dur);font-family:var(--sans);white-space:nowrap}
+.btn-s:hover{border-color:var(--bd3);background:var(--sun)}
+.btn-s svg{stroke:var(--t2)}
+.btn-p{height:34px;display:flex;align-items:center;gap:6px;padding:0 14px;background:var(--blue);border:none;border-radius:var(--r-md);font-size:13px;font-weight:700;color:#fff;cursor:pointer;transition:background var(--dur);font-family:var(--sans);white-space:nowrap}
+.btn-p:hover{background:var(--blue-h)}
+.btn-p svg{stroke:#fff}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);stroke:var(--t3);pointer-events:none}
+.search-input{height:34px;padding:0 12px 0 32px;border:.5px solid var(--bd1);border-radius:var(--r-md);font-size:13px;font-family:var(--sans);color:var(--t1);background:var(--surf);width:220px;transition:width var(--dur) var(--ease),border-color var(--dur);outline:none}
+.search-input:focus{width:260px;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-s)}
+
+/* FILTER PANEL */
+.filter-panel{background:var(--surf);border:.5px solid var(--bd1);border-radius:var(--r-lg);padding:16px;margin-bottom:16px;display:none}
+.filter-panel.open{display:block}
+.filter-row{display:flex;gap:24px;flex-wrap:wrap}
+.filter-group{display:flex;flex-direction:column;gap:8px}
+.filter-group-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{height:28px;padding:0 12px;border:.5px solid var(--bd1);border-radius:var(--r-pill);font-size:12px;font-weight:500;color:var(--t2);background:var(--surf);cursor:pointer;display:flex;align-items:center;transition:all var(--dur);white-space:nowrap}
+.pill:hover{border-color:var(--bd2);color:var(--t1)}
+.pill.on{border-color:var(--blue);background:var(--blue-s);color:var(--blue);font-weight:600}
+.date-range{display:flex;gap:6px;align-items:center}
+.date-input{height:28px;padding:0 8px;border:.5px solid var(--bd1);border-radius:var(--r-md);font-size:12px;font-family:var(--mono);color:var(--t1);background:var(--sun);outline:none}
+.date-sep{font-size:12px;color:var(--t3)}
+.filter-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:12px;border-top:.5px solid var(--bd1)}
+
+/* CARDS */
+.section-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:10px}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin-bottom:24px}
+.card{background:var(--surf);border:.5px solid var(--bd1);border-radius:var(--r-lg);overflow:hidden;transition:border-color var(--dur)}
+.card:hover{border-color:var(--bd2)}
+.card-header{padding:14px 16px 12px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.card-title-block{flex:1;min-width:0}
+.card-name{font-size:14px;font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-slug{font-family:var(--mono);font-size:10px;color:var(--t3);margin-top:2px}
+.card-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.card-body{padding:0 16px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card-stat-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3)}
+.card-stat-val{font-family:var(--mono);font-size:16px;font-weight:500;color:var(--t1)}
+.card-footer{padding:10px 16px;border-top:.5px solid var(--bd1);background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.card-meta{font-size:11px;color:var(--t3);display:flex;align-items:center;gap:4px}
+.card-meta svg{stroke:var(--t4)}
+.cards-compact{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+.card-compact{background:var(--surf);border:.5px solid var(--bd1);border-radius:var(--r-lg);overflow:hidden;transition:border-color var(--dur)}
+.card-compact:hover{border-color:var(--bd2)}
+.card-compact-inner{padding:12px 16px;display:flex;align-items:center;gap:12px}
+.card-compact-info{flex:1;min-width:0}
+.card-compact-name{font-size:13px;font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-compact-slug{font-family:var(--mono);font-size:10px;color:var(--t3)}
+.card-compact-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.card-new{background:var(--surf);border:.5px dashed var(--bd2);border-radius:var(--r-lg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:32px 24px;cursor:pointer;transition:border-color var(--dur),background var(--dur);min-height:140px}
+.card-new:hover{border-color:var(--blue);background:var(--blue-s)}
+.card-new-icon{width:36px;height:36px;border-radius:var(--r-md);background:var(--sun);display:flex;align-items:center;justify-content:center;transition:background var(--dur)}
+.card-new:hover .card-new-icon{background:var(--blue-b)}
+.card-new-icon svg{stroke:var(--t3)}
+.card-new:hover .card-new-icon svg{stroke:var(--blue)}
+.card-new-label{font-size:13px;font-weight:600;color:var(--t3)}
+.card-new-sub{font-size:11px;color:var(--t4)}
+.card-new:hover .card-new-label,.card-new:hover .card-new-sub{color:var(--blue)}
+
+/* Encuestas card extras */
+.card-desc{font-size:12px;color:var(--t2);line-height:1.5;padding:0 16px 10px}
+.progress-bar{height:3px;background:var(--sun);border-radius:var(--r-pill);overflow:hidden;margin-bottom:5px}
+.progress-fill{height:100%;background:var(--blue);border-radius:var(--r-pill)}
+.progress-labels{display:flex;justify-content:space-between;align-items:center}
+.progress-pct{font-size:11px;font-weight:600;color:var(--blue)}
+.progress-obj{font-size:11px;color:var(--t3)}
+.card-stats-row{padding:0 16px 10px;display:flex;align-items:center;gap:16px}
+.card-stat-inline{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--t2)}
+.card-stat-inline svg{stroke:var(--t3)}
+.card-stat-inline strong{font-weight:600;color:var(--t1)}
+.card-draft-bar{margin:0 16px 10px;background:var(--sun);border-radius:var(--r-md);padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-draft-label{font-size:11px;color:var(--t3);display:flex;align-items:center;gap:5px}
+.card-draft-label svg{stroke:var(--t3)}
+.card-progress{padding:0 16px 10px}
+
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:var(--r-pill);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-width:.5px;border-style:solid;white-space:nowrap}
+.bdg-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.bdg-green{background:var(--green-s);border-color:var(--green-b);color:var(--green)}.bdg-green .bdg-dot{background:var(--green)}
+.bdg-amber{background:var(--amber-s);border-color:var(--amber-b);color:var(--amber)}.bdg-amber .bdg-dot{background:var(--amber)}
+.bdg-red{background:var(--red-s);border-color:var(--red-b);color:var(--red)}.bdg-red .bdg-dot{background:var(--red)}
+.bdg-muted{background:var(--sun);border-color:var(--bd1);color:var(--t3)}.bdg-muted .bdg-dot{background:var(--t4)}
+
+/* MORE MENU */
+.rel{position:relative}
+.more-btn{width:28px;height:28px;border-radius:var(--r-sm);border:.5px solid transparent;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--dur),border-color var(--dur)}
+.more-btn:hover{background:var(--sun);border-color:var(--bd1)}
+.more-btn svg{stroke:var(--t3)}
+.dropdown{position:absolute;top:calc(100% + 4px);right:0;background:var(--surf);border:.5px solid var(--bd1);border-radius:var(--r-lg);box-shadow:0 4px 20px rgba(0,0,0,.10);min-width:170px;z-index:100;display:none}
+.dropdown.open{display:block}
+.dd-item{padding:8px 14px;font-size:13px;color:var(--t1);cursor:pointer;display:flex;align-items:center;gap:8px;transition:background var(--dur)}
+.dd-item:hover{background:var(--sun)}
+.dd-item svg{stroke:var(--t2)}
+.dd-item.danger{color:var(--red)}.dd-item.danger svg{stroke:var(--red)}
+.dd-sep{height:.5px;background:var(--bd1);margin:4px 0}
+
+/* TOGGLE */
+.toggle{position:relative;width:32px;height:18px;flex-shrink:0;display:block}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;background:var(--bd2);border-radius:var(--r-pill);cursor:pointer;transition:background var(--dur)}
+.toggle input:checked~.toggle-track{background:var(--green)}
+.toggle-thumb{position:absolute;left:2px;top:2px;width:14px;height:14px;background:#fff;border-radius:50%;transition:transform var(--dur) var(--ease);pointer-events:none}
+.toggle input:checked~.toggle-thumb{transform:translateX(14px)}
+
+/* CREATOR — Ruletas */
+.stepper-wrap{padding:20px 24px 0}
+.stepper{display:flex;background:var(--surf);border:.5px solid var(--bd1);border-radius:var(--r-lg);overflow:hidden}
+.step{flex:1;padding:14px 16px;display:flex;align-items:flex-start;gap:10px;border-right:.5px solid var(--bd1);cursor:pointer;transition:background var(--dur)}
+.step:last-child{border-right:none}
+.step:hover{background:var(--sun)}
+.step.s-active{background:var(--blue-s)}
+.step.s-done{background:var(--surf)}
+.step-num{width:22px;height:22px;border-radius:50%;border:.5px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--t3);flex-shrink:0;background:var(--surf);transition:all var(--dur)}
+.step.s-active .step-num{background:var(--blue);border-color:var(--blue);color:#fff}
+.step.s-done .step-num{background:var(--green);border-color:var(--green);color:#fff}
+.step-info{flex:1;min-width:0}
+.step-lbl{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:2px}
+.step.s-active .step-lbl{color:var(--blue)}
+.step.s-done .step-lbl{color:var(--green)}
+.step-title{font-size:13px;font-weight:600;color:var(--t2)}
+.step.s-active .step-title{color:var(--t1)}
+.step-desc{font-size:11px;color:var(--t3);margin-top:2px}
+.form-area{padding:20px 24px;max-width:784px;flex:1}
+.sc-content{display:none}
+.sc-content.sc-active{display:block}
+.form-section{border:.5px solid var(--bd1);border-radius:var(--r-lg);overflow:hidden;margin-bottom:14px}
+.section-head{padding:11px 16px;display:flex;align-items:center;gap:10px;border-bottom:.5px solid var(--bd1)}
+.section-head-icon{width:28px;height:28px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.s1 .section-head{background:var(--blue-s);border-bottom-color:var(--blue-b)}
+.s1 .section-head-icon{background:var(--blue-b)}
+.s1 .section-head-icon svg{stroke:var(--blue)}
+.s1 .section-head-title{color:var(--blue)}
+.s2 .section-head{background:var(--amber-s);border-bottom-color:var(--amber-b)}
+.s2 .section-head-icon{background:var(--amber-b)}
+.s2 .section-head-icon svg{stroke:var(--amber)}
+.s2 .section-head-title{color:var(--amber)}
+.s3 .section-head{background:var(--green-s);border-bottom-color:var(--green-b)}
+.s3 .section-head-icon{background:var(--green-b)}
+.s3 .section-head-icon svg{stroke:var(--green)}
+.s3 .section-head-title{color:var(--green)}
+.section-head-title{font-size:13px;font-weight:700}
+.section-head-sub{font-size:11px;color:var(--t3);margin-top:1px}
+.section-body{padding:16px;background:var(--surf);display:flex;flex-direction:column;gap:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.span2{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px}
+.field-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);display:flex;align-items:center;gap:4px}
+.req{color:var(--red);font-size:10px}
+.tip{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;border:.5px solid var(--bd2);cursor:help;position:relative;flex-shrink:0}
+.tip svg{stroke:var(--t3)}
+.tip:hover::after{content:attr(data-tip);position:absolute;left:20px;top:50%;transform:translateY(-50%);background:var(--t1);color:#fff;font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;padding:6px 10px;border-radius:var(--r-md);white-space:normal;z-index:50;max-width:220px;line-height:1.4;pointer-events:none}
+.field-hint{font-size:11px;color:var(--t3)}
+input[type=text],input[type=url],input[type=number],input[type=date],select,textarea{font-family:var(--sans);font-size:13px;color:var(--t1);background:var(--sun);border:.5px solid var(--bd1);border-radius:var(--r-md);padding:0 10px;height:36px;outline:none;width:100%;transition:border-color var(--dur),box-shadow var(--dur)}
+input[type=text]:focus,input[type=number]:focus,input[type=date]:focus,select:focus,input[type=url]:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-s);background:var(--surf)}
+textarea{height:72px;padding:8px 10px;resize:vertical}
+.mono{font-family:var(--mono)!important;font-size:12px!important}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a0a0a6' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.input-prefix{display:flex;border:.5px solid var(--bd1);border-radius:var(--r-md);overflow:hidden;transition:border-color var(--dur),box-shadow var(--dur)}
+.input-prefix:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-s)}
+.input-prefix-label{padding:0 10px;background:var(--bd1);display:flex;align-items:center;font-size:11px;color:var(--t3);white-space:nowrap;font-family:var(--mono)}
+.input-prefix input{border:none;border-radius:0;background:var(--sun);box-shadow:none!important;border-color:transparent!important}
+.slug-wrap{position:relative}
+.slug-wrap input{padding-right:88px}
+.slug-regen{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:600;color:var(--blue);cursor:pointer;background:var(--blue-s);border-radius:var(--r-sm);padding:2px 7px;user-select:none}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:2px 0}
+.toggle-row-lbl{font-size:13px;font-weight:600;color:var(--t1)}
+.toggle-row-sub{font-size:11px;color:var(--t3);margin-top:2px}
+.toggle-lg{position:relative;width:36px;height:20px;display:block;flex-shrink:0}
+.toggle-lg input{opacity:0;width:0;height:0;position:absolute}
+.toggle-lg .toggle-track{position:absolute;inset:0;background:var(--bd2);border-radius:var(--r-pill);cursor:pointer;transition:background var(--dur)}
+.toggle-lg input:checked~.toggle-track{background:var(--green)}
+.toggle-lg .toggle-thumb{position:absolute;left:2px;top:2px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform var(--dur) var(--ease);pointer-events:none}
+.toggle-lg input:checked~.toggle-thumb{transform:translateX(16px)}
+.time-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.time-inputs{display:flex;gap:6px}
+.time-inputs input{flex:1}
+.time-inputs select{width:110px;flex-shrink:0}
+.inner-divider{height:.5px;background:var(--bd1);margin:2px 0}
+.inner-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--t3)}
+.inner-label span{font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;margin-left:4px;color:var(--t3)}
+.prob-total{border:.5px solid var(--green-b);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:14px;background:linear-gradient(135deg,var(--green-s),rgba(22,163,74,.04))}
+.prob-total-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.prob-total-lbl{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.prob-total-val{font-family:var(--mono);font-size:16px;font-weight:500}
+.prob-total-val.ok{color:var(--green)}.prob-total-val.warn{color:var(--amber)}.prob-total-val.bad{color:var(--red)}
+.prob-bar{height:6px;background:var(--bd1);border-radius:var(--r-pill);overflow:hidden}
+.prob-fill{height:100%;border-radius:var(--r-pill);background:var(--green);transition:width .3s var(--ease)}
+.prob-fill.warn{background:var(--amber)}.prob-fill.bad{background:var(--red)}
+.prob-hint{font-size:11px;color:var(--t3);margin-top:8px}
+.prize-card{border:.5px solid var(--bd1);border-radius:var(--r-lg);overflow:hidden;margin-bottom:10px}
+.prize-header{padding:10px 14px;background:var(--sun);display:flex;align-items:center;gap:8px;border-bottom:.5px solid var(--bd1)}
+.prize-num{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--t3);background:var(--surf);border:.5px solid var(--bd1);border-radius:var(--r-pill);padding:1px 7px;flex-shrink:0}
+.prize-name-disp{font-size:13px;font-weight:600;color:var(--t1);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prize-prob-disp{font-family:var(--mono);font-size:12px;font-weight:500;flex-shrink:0}
+.prize-prob-disp.ok{color:var(--green)}.prize-prob-disp.warn{color:var(--amber)}
+.prize-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.icon-btn{width:26px;height:26px;border-radius:var(--r-sm);border:.5px solid transparent;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--dur),border-color var(--dur)}
+.icon-btn:hover{background:var(--sun);border-color:var(--bd1)}
+.icon-btn svg{stroke:var(--t3)}
+.icon-btn.danger:hover{background:var(--red-s);border-color:var(--red-b)}
+.icon-btn.danger:hover svg{stroke:var(--red)}
+.prize-body{padding:14px;background:var(--surf);display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.add-prize{display:flex;align-items:center;gap:8px;padding:11px 14px;border:.5px dashed var(--bd2);border-radius:var(--r-lg);font-size:13px;font-weight:600;color:var(--t3);cursor:pointer;background:transparent;font-family:var(--sans);transition:all var(--dur);width:100%}
+.add-prize:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-s)}
+.add-prize svg{stroke:currentColor}
+.form-footer{padding:14px 24px;border-top:.5px solid var(--bd1);background:var(--bg);display:flex;align-items:center;justify-content:space-between;position:sticky;bottom:0;z-index:10}
+.footer-info{font-size:12px;color:var(--t3)}
+.footer-actions{display:flex;align-items:center;gap:8px}
+.btn-sm-s{height:30px;display:flex;align-items:center;gap:5px;padding:0 12px;border:.5px solid var(--bd2);border-radius:var(--r-md);font-size:12px;font-weight:700;color:var(--t1);background:var(--surf);cursor:pointer;font-family:var(--sans)}
+.btn-sm-s:hover{background:var(--sun)}
+.btn-sm-p{height:34px;display:flex;align-items:center;gap:6px;padding:0 16px;background:var(--blue);border:none;border-radius:var(--r-md);font-size:13px;font-weight:700;color:#fff;cursor:pointer;font-family:var(--sans)}
+.btn-sm-p:hover{background:var(--blue-h)}
+.btn-sm-p svg,.btn-sm-s svg{stroke:currentColor}
+
+/* AGENTE */
+.agent-modal{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:50;display:none;align-items:flex-end;justify-content:flex-start;padding:0 0 0 220px}
+.agent-modal.open{display:flex}
+.agent-panel{background:var(--surf);border:.5px solid var(--bd1);border-radius:var(--r-xl) var(--r-xl) 0 0;width:380px;max-height:520px;display:flex;flex-direction:column;box-shadow:0 -8px 40px rgba(0,0,0,.12)}
+.agent-panel-head{padding:16px 18px;border-bottom:.5px solid var(--bd1);display:flex;align-items:center;gap:10px}
+.agent-panel-icon{width:28px;height:28px;border-radius:var(--r-md);background:var(--purple-b);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-panel-icon svg{stroke:var(--purple)}
+.agent-panel-title{font-size:13px;font-weight:700;color:var(--purple);flex:1}
+.agent-panel-close{width:24px;height:24px;border-radius:var(--r-sm);border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.agent-panel-close:hover{background:var(--sun)}
+.agent-panel-close svg{stroke:var(--t3)}
+.agent-messages{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.agent-msg{font-size:13px;line-height:1.5;padding:10px 12px;border-radius:var(--r-lg);max-width:90%}
+.agent-msg.from-agent{background:var(--purple-s);color:var(--t1);border:.5px solid var(--purple-b);align-self:flex-start}
+.agent-msg.from-user{background:var(--blue);color:#fff;align-self:flex-end}
+.agent-input-row{padding:12px 14px;border-top:.5px solid var(--bd1);display:flex;gap:8px}
+.agent-input{flex:1;height:36px;padding:0 12px;border:.5px solid var(--bd1);border-radius:var(--r-md);font-size:13px;font-family:var(--sans);color:var(--t1);background:var(--sun);outline:none}
+.agent-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px var(--purple-s)}
+.agent-send{width:36px;height:36px;background:var(--purple);border:none;border-radius:var(--r-md);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-send:hover{background:#6d28d9}
+.agent-send svg{stroke:#fff}
+
+/* ENCUESTAS EDITOR CSS */
+.back-btn{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--t2);cursor:pointer;border:none;background:none;font-family:var(--sans);padding:5px 8px 5px 4px;border-radius:var(--r-sm);transition:all var(--dur)}
+.back-btn:hover{color:var(--t1);background:var(--sun)}
+.back-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.mbtn{width:28px;height:28px;border-radius:var(--r-sm);border:.5px solid transparent;background:transparent;color:var(--t3);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all var(--dur);padding:0;font-size:16px;letter-spacing:1.5px;line-height:1;font-family:monospace}
+.mbtn:hover{background:var(--sun);border-color:var(--bd1);color:var(--t1)}
+.ed-scroll{flex:1;overflow-y:auto;padding:0}
+.ed-inner{max-width:760px;margin:0 auto;padding:28px 24px 48px;display:flex;flex-direction:column;gap:1px}
+.sec{background:var(--surf);border:.5px solid var(--bd1);overflow:hidden}
+.sec:first-child{border-radius:var(--r-lg) var(--r-lg) 0 0}
+.sec:last-of-type{border-radius:0 0 var(--r-lg) var(--r-lg)}
+.sec-alone{border-radius:var(--r-lg)}
+.sec-hd{padding:13px 18px;background:var(--sun);border-bottom:.5px solid var(--bd1);display:flex;align-items:center;justify-content:space-between}
+.sec-hd-title{font-size:11px;font-weight:700;color:var(--t1);text-transform:uppercase;letter-spacing:.06em}
+.sec-hd-sub{font-size:10px;color:var(--t3)}
+.sec-body{padding:18px;display:flex;flex-direction:column;gap:14px}
+.field-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.field-full{grid-column:span 2}
+.fin{background:var(--sun);border:.5px solid var(--bd1);border-radius:var(--r-md);padding:8px 10px;font-family:var(--sans);font-size:13px;color:var(--t1);outline:none;width:100%;transition:border-color var(--dur),box-shadow var(--dur)}
+.fin:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-s);background:var(--surf)}
+.fin::placeholder{color:var(--t3)}
+.fin-mono{font-family:var(--mono);font-size:12px}
+.fin-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a0a0a6' stroke-width='2' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;cursor:pointer}
+.pages-nav{padding:10px 18px;border-bottom:.5px solid var(--bd1);background:var(--bg);display:flex;align-items:center;justify-content:space-between}
+.pages-tabs{display:flex;align-items:center;gap:6px}
+.page-tab{font-size:11px;font-weight:600;padding:4px 10px;border-radius:var(--r-pill);border:.5px solid var(--blue-b);background:var(--blue-s);color:var(--blue);cursor:pointer}
+.page-add{font-size:11px;font-weight:600;padding:4px 10px;border-radius:var(--r-pill);border:.5px dashed var(--bd2);color:var(--t3);background:transparent;cursor:pointer;font-family:var(--sans);transition:all var(--dur)}
+.page-add:hover{border-color:var(--blue);color:var(--blue)}
+.page-count{font-size:10px;color:var(--t3)}
+.qlist{padding:10px;display:flex;flex-direction:column;gap:8px}
+.qi-hd{display:flex;align-items:center;gap:8px;padding:11px 12px;cursor:pointer;user-select:none;transition:background var(--dur)}
+.qi-hd:hover{background:var(--sun)}
+.qi.open .qi-hd{background:var(--blue-s)}
+.qi-num{width:22px;height:22px;border-radius:50%;background:var(--sun);border:.5px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--t3);flex-shrink:0;transition:all var(--dur)}
+.qi.open .qi-num{background:var(--blue);border-color:var(--blue);color:#fff}
+.qi-title{flex:1;font-size:13px;font-weight:500;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.qi-type-tag{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:var(--r-pill);background:var(--sun);color:var(--t3);border:.5px solid var(--bd1);flex-shrink:0;transition:all var(--dur)}
+.qi.open .qi-type-tag{background:var(--blue-s);color:var(--blue);border-color:var(--blue-b)}
+.qi-chev{width:13px;height:13px;stroke:var(--t3);fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0;transition:transform var(--dur)}
+.qi.open .qi-chev{transform:rotate(180deg);stroke:var(--blue)}
+.qi-actions{display:flex;gap:1px;flex-shrink:0}
+.q-act-btn{width:22px;height:22px;border-radius:var(--r-sm);border:none;background:transparent;color:var(--t3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--dur)}
+.q-act-btn:hover{background:rgba(0,0,0,.06);color:var(--t1)}
+.q-act-btn.del:hover{background:var(--red-s);color:var(--red)}
+.q-act-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qi-body{display:none;flex-direction:column;gap:14px;padding:16px;border-top:.5px solid var(--bd1);background:var(--surf)}
+.qi.open .qi-body{display:flex}
+.tp svg{flex-shrink:0;stroke:var(--t3);fill:none;stroke-width:2;stroke-linecap:round;transition:stroke var(--dur)}
+.tp-name{font-size:12px;font-weight:600;color:var(--t1);transition:color var(--dur)}
+.tp.on .tp-name{color:var(--blue)}
+.tp-desc{font-size:10px;color:var(--t3);margin-top:1px}
+.type-extra{display:none;flex-direction:column;gap:8px;padding:12px;background:var(--bg);border:.5px solid var(--bd1);border-radius:var(--r-md)}
+.type-extra.show{display:flex}
+.opts-list{display:flex;flex-direction:column;gap:6px}
+.opt-row{display:flex;align-items:center;gap:8px}
+.opt-icon{flex-shrink:0;color:var(--t3)}
+.opt-icon svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.opt-input{flex:1;background:var(--surf);border:.5px solid var(--bd1);border-radius:var(--r-sm);padding:6px 9px;font-family:var(--sans);font-size:13px;color:var(--t1);outline:none;transition:all var(--dur)}
+.opt-input:focus{border-color:var(--blue);background:var(--surf)}
+.opt-del{width:22px;height:22px;border-radius:var(--r-sm);border:none;background:transparent;color:var(--t3);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all var(--dur)}
+.opt-del:hover{background:var(--red-s);color:var(--red)}
+.opt-del svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.add-opt-btn{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--blue);background:none;border:none;cursor:pointer;padding:2px 0;font-family:var(--sans);transition:opacity var(--dur)}
+.add-opt-btn:hover{opacity:.7}
+.add-opt-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.scale-opts{display:flex;gap:8px}
+.scale-pill{padding:6px 14px;border:.5px solid var(--bd1);border-radius:var(--r-pill);font-size:12px;font-weight:600;color:var(--t2);cursor:pointer;font-family:var(--mono);transition:all var(--dur)}
+.scale-pill:hover{border-color:var(--bd2);color:var(--t1)}
+.scale-pill.on{border-color:var(--blue);background:var(--blue-s);color:var(--blue)}
+.req-row{display:flex;align-items:center;gap:8px;cursor:pointer}
+.req-row input[type=checkbox]{width:14px;height:14px;accent-color:var(--blue);cursor:pointer}
+.req-row span{font-size:12.5px;font-weight:500;color:var(--t1)}
+.add-q-cta{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px;background:transparent;border:.5px dashed var(--bd2);border-radius:var(--r-lg);cursor:pointer;font-size:12.5px;font-weight:600;color:var(--t2);font-family:var(--sans);transition:all var(--dur);margin-top:8px}
+.add-q-cta:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-s)}
+.add-q-cta svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.aexp-btn{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--t2);background:transparent;border:.5px solid var(--bd2);border-radius:var(--r-sm);padding:5px 10px;cursor:pointer;font-family:var(--sans);transition:all var(--dur)}
+.aexp-btn:hover{color:var(--t1);background:var(--sun)}
+.aexp-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.type-chip{display:none;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;background:var(--blue-s);border:.5px solid var(--blue-b);border-radius:var(--r-md)}
+.type-chip-inner{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--blue)}
+.type-chip-inner svg{stroke:var(--blue);flex-shrink:0}
+.type-chip-change{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--t2);background:var(--surf);border:.5px solid var(--bd2);border-radius:var(--r-sm);padding:5px 9px;cursor:pointer;font-family:var(--sans);transition:all var(--dur);flex-shrink:0}
+.type-chip-change:hover{color:var(--t1);border-color:var(--bd3);background:var(--sun)}
+.type-chip-change svg{stroke:currentColor}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sb">
+  <div class="sb-hd"><svg class="sb-logo" viewBox="0 0 578 129" fill="#1b1b1d" xmlns="http://www.w3.org/2000/svg">
+      <path d="M470.2 112.341C467.7 113.941 465.2 115.441 462.7 117.041C458.3 119.841 453.9 122.541 449.5 125.341C439.1 131.941 425 126.941 421.3 113.841C420.7 111.741 420.5 109.441 420.5 107.241C420.4 78.2407 420.5 49.3407 420.5 20.3407C420.5 10.4407 426.9 2.34069 436.3 0.340692C440.9 -0.559308 445.2 0.340692 449.2 2.84069C455.7 6.84069 462.1 10.9407 468.6 15.0407C469.1 15.3407 469.7 15.6407 470.4 16.0407C471.5 11.3407 473.8 7.34069 477.4 4.34069C483.5 -0.759308 492.1 -1.25931 498.7 2.94069C522 17.4407 545.3 32.0407 568.5 46.6407C572.4 49.1407 574.9 52.7407 576.7 57.0407C578.2 60.7407 578.2 64.5407 577.6 68.1407C577 71.5407 575.2 74.8407 572.8 77.6407C569.2 81.8407 564.5 84.4407 560 87.3407C545.6 96.3407 531.2 105.241 516.8 114.141C510.6 117.941 504.5 121.941 498.3 125.741C489.3 131.241 476.8 127.341 472.2 117.541C471.5 115.941 470.9 114.241 470.2 112.341ZM430 64.1407C430 78.5407 430 92.9407 430 107.441C430 109.041 430.2 110.641 430.8 112.141C432.9 117.841 439.2 120.641 444.6 117.041C452.4 111.841 460.4 107.041 468.3 102.141C469.5 101.441 470 100.641 470 99.2407C469.9 93.3407 470 87.4407 470 81.5407C470 64.0407 470 46.5407 470 29.0407C470 28.3407 469.7 27.2407 469.2 26.9407C460.7 21.5407 452.1 16.1407 443.5 10.8407C440.9 9.24069 438 9.44069 435.4 10.9407C431.8 13.1407 430.1 16.4407 430.1 20.5407C430 35.0407 430 49.5407 430 64.1407ZM568.2 63.9407C568 59.9407 566.4 56.6407 562.7 54.4407C551.8 47.6407 540.9 40.7407 530 33.9407C517.8 26.2407 505.7 18.6407 493.5 11.0407C490.1 8.94069 486.3 9.34069 483.3 11.9407C480.5 14.3407 479.4 17.5407 479.6 21.1407C479.6 21.6407 480.2 22.2407 480.6 22.5407C492.3 29.9407 504 37.3407 515.8 44.5407C520.9 47.6407 525.3 51.3407 527.2 57.2407C530.2 66.2407 526.7 76.7407 519.1 81.4407C506.8 89.1407 494.6 96.8407 482.3 104.541C479.2 106.441 478.9 107.241 479.9 110.841C480.2 111.941 480.6 112.941 481.2 113.941C483.8 118.441 489.2 119.741 493.6 117.041C495.3 116.041 497 114.941 498.7 113.841C514 104.241 529.3 94.7407 544.5 85.1407C550.5 81.3407 556.6 77.7407 562.5 73.8407C566 71.6407 568.1 68.4407 568.2 63.9407ZM479.7 94.8407C480.2 94.5407 480.5 94.3407 480.8 94.1407C491.6 87.3407 502.4 80.5407 513.2 73.8407C520.4 69.3407 520.5 58.9407 513.3 54.5407C506.3 50.2407 499.4 45.8407 492.4 41.4407C488.2 38.8407 484 36.2407 479.7 33.4407C479.7 54.0407 479.7 74.3407 479.7 94.8407Z"/>
+      <path d="M85.7 13.4407H101.8L84.1 102.041H70.7C65.1 102.041 59.9 99.0407 57.2 94.1407L34.1 52.9407L25.8 94.2407C24.9 98.8407 20.9 102.041 16.2 102.041H0L17.7 13.4407H34.5C38 13.4407 41.3 15.3407 43 18.4407L67.9 62.9407L76.2 21.2407C77 16.7407 81 13.4407 85.7 13.4407Z"/>
+      <path d="M138.6 33.3407L126.3 94.9407C125.5 99.1407 121.8 102.141 117.5 102.141H99.3L111.6 40.5407C112.4 36.3407 116.1 33.3407 120.4 33.3407H138.6Z"/>
+      <path d="M140.2 3.54065C142.2 5.54065 143.2 8.14065 143.2 11.3406C143.2 15.7406 141.6 19.4406 138.5 22.4406C135.4 25.4406 131.6 26.9406 127.1 26.9406C123.8 26.9406 121.2 25.9406 119.2 23.9406C117.2 21.9406 116.2 19.3407 116.2 16.1406C116.2 11.7407 117.8 8.04065 120.9 5.04065C124 2.04065 127.8 0.540649 132.3 0.540649C135.6 0.540649 138.2 1.54065 140.2 3.54065Z"/>
+      <path d="M181 53.9407C178.7 55.5407 176.9 57.8407 175.5 60.5407C174.2 63.3407 173.5 66.3407 173.5 69.6407C173.5 73.4407 174.5 76.4407 176.4 78.6407C178.3 80.8407 180.9 81.9407 184.2 81.9407C186.9 81.9407 189.4 81.1407 191.6 79.4407C193.8 77.8407 195.6 75.6407 197 72.8407C198.3 70.1407 199 67.1407 199 63.8407C199 59.9407 198.1 56.9407 196.2 54.6407C194.3 52.4407 191.8 51.3407 188.6 51.3407C185.8 51.5407 183.3 52.3407 181 53.9407ZM212.3 36.2407C216.3 38.7407 219.3 42.3407 221.5 46.8407C223.7 51.3407 224.8 56.5407 224.8 62.3407C224.8 69.8407 223.2 76.6407 220.1 82.8407C216.9 89.0407 212.6 93.9407 207.1 97.5407C201.7 101.041 195.4 102.941 189 102.941C184.3 102.941 180.2 102.041 176.8 100.141C173.3 98.2407 170.7 95.4407 168.7 91.8407L163.2 119.441C162.4 123.641 158.7 126.641 154.4 126.641H136.2L153.7 39.2407C154.4 35.8407 157.4 33.3407 160.9 33.3407H180.4L178.9 40.8407C184.9 35.2407 191.5 32.5407 198.9 32.5407C203.8 32.4407 208.3 33.6407 212.3 36.2407Z"/>
+      <path d="M268.5 53.9407C266.2 55.5407 264.4 57.8407 263 60.5407C261.7 63.3407 261 66.3407 261 69.6407C261 73.4407 262 76.4407 263.9 78.6407C265.8 80.8407 268.4 81.9407 271.7 81.9407C274.4 81.9407 276.9 81.1407 279.1 79.4407C281.3 77.8407 283.1 75.6407 284.5 72.8407C285.8 70.1407 286.5 67.1407 286.5 63.8407C286.5 59.9407 285.6 56.9407 283.7 54.6407C281.8 52.4407 279.3 51.3407 276.1 51.3407C273.4 51.5407 270.9 52.3407 268.5 53.9407ZM299.8 36.2407C303.8 38.7407 306.8 42.3407 309 46.8407C311.2 51.3407 312.3 56.5407 312.3 62.3407C312.3 69.8407 310.7 76.6407 307.6 82.8407C304.4 89.0407 300.1 93.9407 294.6 97.5407C289.1 101.141 283 102.941 276.5 102.941C271.8 102.941 267.7 102.041 264.2 100.141C260.7 98.2407 258.1 95.4407 256.1 91.8407L250.6 119.441C249.8 123.641 246.1 126.641 241.8 126.641H223.6L241.1 39.2407C241.8 35.8407 244.8 33.3407 248.3 33.3407H267.8L266.3 40.8407C272.3 35.2407 278.9 32.5407 286.3 32.5407C291.3 32.4407 295.9 33.6407 299.8 36.2407Z"/>
+      <path d="M398.6 33.3407L354.8 108.741C350.9 115.341 346.4 120.241 341.3 123.241C336.2 126.241 330.4 127.741 323.8 127.741H295.9L303.5 115.241C306.6 110.141 312.2 107.041 318.1 107.041H322.5C326 107.041 329.2 105.541 332.1 102.541C333.4 101.141 333.9 99.1407 333.5 97.3407L319.3 33.4407H337.4C341.8 33.4407 345.6 36.6407 346.2 41.0407L351.4 75.7407L370.3 38.5407C371.9 35.3407 375.1 33.3407 378.7 33.3407H398.6Z"/>
+    </svg></div>
+  <a class="sb-cta" onclick="return false">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Inicio rápido
+  </a>
+  <div class="sb-nav">
+    <div class="sb-gl">Resumen</div>
+    <a class="sb-it" href="#" onclick="return false"><span class="sb-dot"></span>Visión general</a>
+    <div class="sb-div"></div>
+    <div class="sb-gl">Ruletas</div>
+    <a class="sb-it" id="nav-ruletas" href="#" onclick="navTo('ruletas');return false"><span class="sb-dot"></span>Gestión</a>
+    <a class="sb-it" href="#" onclick="return false"><span class="sb-dot"></span>Actividad</a>
+    <div class="sb-div"></div>
+    <div class="sb-gl">Encuestas</div>
+    <a class="sb-it" id="nav-encuestas" href="#" onclick="navTo('encuestas');return false"><span class="sb-dot"></span>Gestión</a>
+    <div class="sb-div"></div>
+    <div class="sb-gl">Flows</div>
+    <a class="sb-it" href="#" onclick="return false"><span class="sb-dot"></span>Gestión</a>
+    <a class="sb-it" href="#" onclick="return false"><span class="sb-dot"></span>Resumen</a>
+    <div class="sb-div"></div>
+    <div class="sb-gl">Premios</div>
+    <a class="sb-it" href="#" onclick="return false"><span class="sb-dot"></span>Stock y estado</a>
+    <a class="sb-it" href="#" onclick="return false"><span class="sb-dot"></span>Catálogo</a>
+    <a class="sb-it" href="#" onclick="return false"><span class="sb-dot"></span>Validar canje</a>
+    <div class="sb-div"></div>
+    <div class="sb-gl">Configuración</div>
+    <a class="sb-it" href="#" onclick="return false"><span class="sb-dot"></span>Branding</a>
+  </div>
+  <div style="padding:10px 10px 8px">
+    <div class="sb-agent" onclick="toggleAgent()">
+      <div class="sb-agent-top">
+        <div class="sb-agent-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M6 10a6 6 0 0012 0"/><path d="M12 16v2M8 20h8"/></svg></div>
+        <span class="sb-agent-name">Agente Nippy</span>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" style="stroke:var(--purple);margin-left:auto"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+      <div class="sb-agent-sub">Preguntá lo que necesites</div>
+    </div>
+  </div>
+  <div class="sb-ft">
+    <div class="sb-user">
+      <div class="sb-av">TB</div>
+      <div style="flex:1;min-width:0"><div class="sb-un">Tomás Bringas</div><div class="sb-ue">t.bringas@nippy.la</div></div>
+    </div>
+  </div>
+</nav>
+
+<!-- AGENTE MODAL -->
+<div class="agent-modal" id="agent-modal" onclick="if(event.target===this)toggleAgent()">
+  <div class="agent-panel">
+    <div class="agent-panel-head">
+      <div class="agent-panel-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M6 10a6 6 0 0012 0"/><path d="M12 16v2M8 20h8"/></svg></div>
+      <span class="agent-panel-title">Agente Nippy</span>
+      <button class="agent-panel-close" onclick="toggleAgent()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="agent-messages" id="agent-messages">
+      <div class="agent-msg from-agent">Hola Tomás. Soy el Agente Nippy. Puedo ayudarte a analizar tus ruletas y encuestas, detectar anomalías, o explicarte cualquier métrica. ¿Qué necesitás?</div>
+    </div>
+    <div class="agent-input-row">
+      <input class="agent-input" id="agent-input" type="text" placeholder="Escribí tu pregunta..." onkeydown="if(event.key==='Enter')sendAgent()">
+      <button class="agent-send" onclick="sendAgent()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <span class="bc cur" id="bc-root">Ruletas</span>
+    <span class="bc-sep" id="bc-sep2" style="display:none">/</span>
+    <span class="bc" id="bc-section" style="display:none"></span>
+    <span class="bc-sep" id="bc-sep3" style="display:none">/</span>
+    <span class="bc cur" id="bc-leaf" style="display:none"></span>
+    <div class="topbar-right" id="creator-actions" style="display:none">
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t3)"><span style="width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block"></span>Borrador</div>
+      <button class="btn-sm-s">Guardar borrador</button>
+      <button class="btn-sm-s" style="color:var(--red);border-color:var(--red-b)" id="creator-discard">Descartar</button>
+    </div>
+    <!-- Encuesta creator topbar extras -->
+    <div class="topbar-right" id="enc-creator-actions" style="display:none">
+      <span style="font-size:11px;color:var(--green);display:flex;align-items:center;gap:4px"><svg width="6" height="6" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#16a34a"/></svg>Autoguardado</span>
+      <button class="btn-sm-s" id="enc-creator-discard">Descartar</button>
+      <button class="btn-sm-p">Guardar encuesta</button>
+    </div>
+    <span class="topbar-brand" id="topbar-brand">console by Nippy</span>
+  </div>
+
+  <!-- VIEW: RULETAS -->
+  <div class="view active" id="view-ruletas">
+    <div class="page">
+      <div class="kpi-row kpi-row-3">
+        <div class="kpi on" onclick="toggleKpi(this)"><div class="kpi-label">Ruletas activas</div><div class="kpi-val" id="kpi-activas">3</div></div>
+        <div class="kpi" onclick="toggleKpi(this)"><div class="kpi-label">Giros totales</div><div class="kpi-val" id="kpi-giros">—</div></div>
+        <div class="kpi" onclick="toggleKpi(this)"><div class="kpi-label">Usuarios únicos</div><div class="kpi-val" id="kpi-usuarios">—</div></div>
+      </div>
+      <div class="toolbar">
+        <div class="tab-group">
+          <div class="tab active" data-tab="todas" onclick="setRTab(this)">Todas <span class="tab-count" id="rtc">10</span></div>
+          <div class="tab" data-tab="activas" onclick="setRTab(this)">Activas <span class="tab-count">3</span></div>
+          <div class="tab" data-tab="pausadas" onclick="setRTab(this)">Pausadas <span class="tab-count">2</span></div>
+          <div class="tab" data-tab="borradores" onclick="setRTab(this)">Borradores <span class="tab-count">3</span></div>
+          <div class="tab" data-tab="finalizadas" onclick="setRTab(this)">Finalizadas <span class="tab-count">2</span></div>
+        </div>
+        <div class="toolbar-gap"></div>
+        <div class="search-wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input class="search-input" id="r-search" type="text" placeholder="Buscar ruleta..." oninput="renderRuletas()"></div>
+        <button class="btn-s" onclick="toggleRFilter()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>Filtrar<svg id="rfchev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" style="transition:transform var(--dur)"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button class="btn-p" onclick="showRuletaCreator()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nueva ruleta</button>
+      </div>
+      <div class="filter-panel" id="r-filter">
+        <div class="filter-row">
+          <div class="filter-group"><div class="filter-group-label">Período</div><div class="pills"><div class="pill" onclick="tPeriod(this)">Hoy</div><div class="pill on" onclick="tPeriod(this)">Esta semana</div><div class="pill" onclick="tPeriod(this)">Este mes</div><div class="pill" onclick="tPeriod(this)">Personalizado</div></div><div class="date-range"><input class="date-input" type="date" value="2026-05-01"><span class="date-sep">—</span><input class="date-input" type="date" value="2026-05-20"></div></div>
+          <div class="filter-group"><div class="filter-group-label">País</div><div class="pills"><div class="pill on" data-val="todos" onclick="tPill(this,'rpais')">Todos</div><div class="pill" data-val="argentina" onclick="tPill(this,'rpais')">Argentina</div><div class="pill" data-val="méxico" onclick="tPill(this,'rpais')">México</div><div class="pill" data-val="colombia" onclick="tPill(this,'rpais')">Colombia</div></div></div>
+          <div class="filter-group"><div class="filter-group-label">Comercio</div><div class="pills"><div class="pill on" data-val="todos" onclick="tPill(this,'rcomerc')">Todos</div><div class="pill" data-val="demo nippy" onclick="tPill(this,'rcomerc')">Demo Nippy</div><div class="pill" data-val="rappi" onclick="tPill(this,'rcomerc')">Rappi</div><div class="pill" data-val="total energies" onclick="tPill(this,'rcomerc')">Total Energies</div></div></div>
+        </div>
+        <div class="filter-actions"><button class="btn-s" style="font-size:12px;height:30px" onclick="clearRFilter()">Limpiar filtros</button><button class="btn-p" style="font-size:12px;height:30px" onclick="applyRFilter()">Aplicar</button></div>
+      </div>
+      <div id="sec-activas"><div class="section-label">Activas ahora</div><div class="cards-grid" id="grid-activas"></div></div>
+      <div id="sec-resto"><div class="section-label" id="sec-resto-label">Pausadas · Borradores · Finalizadas</div><div class="cards-compact" id="grid-compact"></div></div>
+    </div>
+  </div>
+
+  <!-- VIEW: RULETA CREATOR -->
+  <div class="view" id="view-ruleta-creator">
+    <div class="stepper-wrap">
+      <div class="stepper">
+        <div class="step s-active" id="rstep1" onclick="rGoStep(1)"><div class="step-num" id="rsn1">1</div><div class="step-info"><div class="step-lbl">Paso 1</div><div class="step-title">Información general</div><div class="step-desc">Nombre, país y mensajes</div></div></div>
+        <div class="step" id="rstep2" onclick="rGoStep(2)"><div class="step-num" id="rsn2">2</div><div class="step-info"><div class="step-lbl">Paso 2</div><div class="step-title">Reglas y límites</div><div class="step-desc">Tiempos, ventanas y topes</div></div></div>
+        <div class="step" id="rstep3" onclick="rGoStep(3)"><div class="step-num" id="rsn3">3</div><div class="step-info"><div class="step-lbl">Paso 3</div><div class="step-title">Premios</div><div class="step-desc">Qué se gana y probabilidades</div></div></div>
+      </div>
+    </div>
+    <div class="sc-content sc-active s1" id="rsc1"><div class="form-area">
+      <div class="form-section s1"><div class="section-head"><div class="section-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><div><div class="section-head-title">Identidad</div><div class="section-head-sub">Cómo aparece en el sistema</div></div></div>
+        <div class="section-body"><div class="g2">
+          <div class="field span2"><div class="field-label">Nombre <span class="req">*</span></div><input type="text" id="r-nombre" placeholder="ej. Puntos Verano 2026" oninput="autoSlug(this.value,'r-slug')"></div>
+          <div class="field span2"><div class="field-label">Slug</div><div class="slug-wrap"><input type="text" id="r-slug" class="mono" placeholder="puntos-verano-2026"><span class="slug-regen" onclick="autoSlug(document.getElementById('r-nombre').value,'r-slug')">Regenerar</span></div></div>
+          <div class="field"><div class="field-label">País <span class="req">*</span></div><select><option value="">Seleccionar</option><option>Argentina</option><option>México</option><option>Colombia</option><option>Chile</option></select></div>
+          <div class="field"><div class="field-label">Comercio</div><select><option value="">Todos</option><option>Demo Nippy</option><option>Rappi</option><option>Total Energies</option></select></div>
+        </div></div>
+      </div>
+      <div class="form-section s1"><div class="section-head"><div class="section-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><div class="section-head-title">Publicación</div><div class="section-head-sub">Cuándo estará disponible</div></div></div>
+        <div class="section-body"><div class="g2"><div class="field"><div class="field-label">Inicio <span class="req">*</span></div><input type="date"></div><div class="field"><div class="field-label">Cierre</div><input type="date"></div></div>
+        <div class="toggle-row"><div><div class="toggle-row-lbl">Activar al guardar</div><div class="toggle-row-sub">Si está desactivado, se guarda como borrador</div></div><label class="toggle-lg"><input type="checkbox"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div></div>
+      </div>
+      <div class="form-section s1"><div class="section-head"><div class="section-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div><div class="section-head-title">Mensajes</div><div class="section-head-sub">Lo que ve el usuario al girar</div></div></div>
+        <div class="section-body"><div class="g2"><div class="field"><div class="field-label">Al ganar <span class="req">*</span></div><textarea placeholder="ej. ¡Ganaste!"></textarea></div><div class="field"><div class="field-label">Al perder <span class="req">*</span></div><textarea placeholder="ej. Esta vez no fue."></textarea></div></div></div>
+      </div>
+      <div class="form-section s1"><div class="section-head"><div class="section-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div><div><div class="section-head-title">Config. adicional <span style="font-size:11px;font-weight:400;color:var(--t3)">(opcional)</span></div><div class="section-head-sub">Recursos externos</div></div></div>
+        <div class="section-body"><div class="field"><div class="field-label">URL términos y condiciones</div><div class="input-prefix"><div class="input-prefix-label">https://</div><input type="text" class="mono" placeholder="nippy.la/tyc/..."></div></div><div class="field"><div class="field-label">QR de carga para premios</div><div class="input-prefix"><div class="input-prefix-label">https://</div><input type="text" class="mono" placeholder="go.nippy.la/qr/..."></div></div></div>
+      </div>
+    </div></div>
+    <div class="sc-content s2" id="rsc2"><div class="form-area">
+      <div class="form-section s2"><div class="section-head"><div class="section-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div><div><div class="section-head-title">Tiempos de espera</div><div class="section-head-sub">Cuánto debe esperar el usuario entre giros</div></div></div>
+        <div class="section-body"><div class="time-row"><div class="field"><div class="field-label">Espera entre giros</div><div class="time-inputs"><input type="number" min="0" value="0"><select style="width:110px"><option>minutos</option><option>horas</option><option>días</option></select></div><div class="field-hint">0 = sin espera</div></div><div class="field"><div class="field-label">Espera adicional al ganar</div><div class="time-inputs"><input type="number" min="0" value="24"><select style="width:110px"><option>minutos</option><option selected>horas</option><option>días</option></select></div><div class="field-hint">ej. 24 hs = el ganador vuelve mañana</div></div></div>
+        <div class="time-row"><div class="field"><div class="field-label">Ventana de juego diaria</div><div style="display:flex;gap:6px;align-items:center"><input type="text" placeholder="00:00" style="width:80px"><span style="font-size:12px;color:var(--t3);flex-shrink:0">a</span><input type="text" placeholder="23:59" style="width:80px"></div><div class="field-hint">Vacío = 24 hs</div></div><div class="field"><div class="field-label">Expiración del premio</div><div class="time-inputs"><input type="number" min="0" value="72"><select style="width:110px"><option>minutos</option><option selected>horas</option><option>días</option></select></div><div class="field-hint">ej. 72 hs = 3 días para reclamar</div></div></div>
+        </div>
+      </div>
+      <div class="form-section s2"><div class="section-head"><div class="section-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div><div><div class="section-head-title">Límites de uso</div><div class="section-head-sub">Topes por usuario y globales</div></div></div>
+        <div class="section-body"><div class="inner-label">Por usuario</div><div class="g2"><div class="field"><div class="field-label">Giros máximos por usuario</div><input type="number" min="0" placeholder="Sin límite"><div class="field-hint">Vacío = sin límite</div></div><div class="field"><div class="field-label">Victorias máximas por usuario</div><input type="number" min="0" placeholder="Sin límite"><div class="field-hint">Vacío = sin límite</div></div></div>
+        <div class="inner-divider"></div><div class="inner-label">Globales <span>(opcionales)</span></div><div class="g2"><div class="field"><div class="field-label">Giros totales máximos</div><input type="number" min="0" placeholder="Sin límite global"></div><div class="field"><div class="field-label">Puntos a entregar máximos</div><input type="number" min="0" placeholder="Sin límite global"></div></div></div>
+      </div>
+    </div></div>
+    <div class="sc-content s3" id="rsc3"><div class="form-area">
+      <div class="prob-total" id="prob-total-wrap"><div class="prob-total-header"><div class="prob-total-lbl">Probabilidad total configurada</div><span class="prob-total-val warn" id="ptv">53%</span></div><div class="prob-bar"><div class="prob-fill warn" id="pbar" style="width:53%"></div></div><div class="prob-hint" id="phint">Faltan 47% para el 100%. El 47% restante serán giros sin premio.</div></div>
+      <div class="form-section s3"><div class="section-head"><div class="section-head-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div><div class="section-head-title">Premios</div><div class="section-head-sub">Definí qué se gana y con qué probabilidad</div></div></div>
+        <div class="section-body">
+          <div id="prize-list">
+            <div class="prize-card"><div class="prize-header"><span class="prize-num">#1</span><span class="prize-name-disp">COMBINACIÓN VALIOSA</span><span class="prize-prob-disp ok">25%</span><div class="prize-actions"><button class="icon-btn danger" onclick="removePrize(this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg></button></div></div><div class="prize-body"><div class="field"><div class="field-label">Nombre</div><input type="text" value="COMBINACIÓN VALIOSA" oninput="this.closest('.prize-card').querySelector('.prize-name-disp').textContent=this.value"></div><div class="field"><div class="field-label">Probabilidad (%)</div><input type="number" min="0" max="100" value="25" oninput="updateProb()"></div><div class="field"><div class="field-label">Stock</div><input type="number" min="0" value="520"></div><div class="field"><div class="field-label">Tipo</div><select><option>Puntos</option><option>Producto físico</option><option>Cupón</option></select></div><div class="field"><div class="field-label">Valor / puntos</div><input type="number" min="0" value="500"></div><div class="field"><div class="field-label">Fracción de batería</div><input type="number" min="1" value="1"></div></div></div>
+            <div class="prize-card"><div class="prize-header"><span class="prize-num">#2</span><span class="prize-name-disp">Nippy · 100 puntos</span><span class="prize-prob-disp warn">28%</span><div class="prize-actions"><button class="icon-btn danger" onclick="removePrize(this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg></button></div></div><div class="prize-body"><div class="field"><div class="field-label">Nombre</div><input type="text" value="Nippy · 100 puntos" oninput="this.closest('.prize-card').querySelector('.prize-name-disp').textContent=this.value"></div><div class="field"><div class="field-label">Probabilidad (%)</div><input type="number" min="0" max="100" value="28" oninput="updateProb()"></div><div class="field"><div class="field-label">Stock</div><input type="number" min="0" placeholder="Ilimitado"></div><div class="field"><div class="field-label">Tipo</div><select><option>Puntos</option><option>Producto físico</option><option>Cupón</option></select></div><div class="field"><div class="field-label">Valor / puntos</div><input type="number" min="0" value="100"></div><div class="field"><div class="field-label">Fracción de batería</div><input type="number" min="1" value="1"></div></div></div>
+          </div>
+          <button class="add-prize" onclick="addPrize()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Agregar premio</button>
+        </div>
+      </div>
+    </div></div>
+    <div class="form-footer"><div class="footer-info" id="rfooter-lbl">Paso 1 de 3 — Información general</div><div class="footer-actions"><button class="btn-sm-s" id="rbtn-back" style="display:none" onclick="rPrevStep()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Anterior</button><button class="btn-sm-p" id="rbtn-next" onclick="rNextStep()">Siguiente <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div></div>
+  </div>
+
+  <!-- VIEW: ENCUESTAS -->
+  <div class="view" id="view-encuestas">
+    <div class="page">
+      <div class="kpi-row kpi-row-3">
+        <div class="kpi on" onclick="toggleKpi(this)"><div class="kpi-label">Encuestas activas</div><div class="kpi-val">2</div></div>
+        <div class="kpi" onclick="toggleKpi(this)"><div class="kpi-label">Personas únicas</div><div class="kpi-val">15,240</div></div>
+        <div class="kpi" onclick="toggleKpi(this)"><div class="kpi-label">Tasa de respuesta</div><div class="kpi-val">82%</div></div>
+      </div>
+      <div class="toolbar">
+        <div class="tab-group">
+          <div class="tab active" data-tab="todas" onclick="setETab(this)">Todas <span class="tab-count">4</span></div>
+          <div class="tab" data-tab="activas" onclick="setETab(this)">Activas <span class="tab-count">2</span></div>
+          <div class="tab" data-tab="pausadas" onclick="setETab(this)">Pausadas <span class="tab-count">1</span></div>
+          <div class="tab" data-tab="borradores" onclick="setETab(this)">Borradores <span class="tab-count">1</span></div>
+          <div class="tab" data-tab="finalizadas" onclick="setETab(this)">Finalizadas <span class="tab-count">0</span></div>
+        </div>
+        <div class="toolbar-gap"></div>
+        <div class="search-wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input class="search-input" id="e-search" type="text" placeholder="Buscar encuesta..." oninput="renderEncuestas()"></div>
+        <button class="btn-s" onclick="toggleEFilter()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>Filtrar<svg id="efchev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" style="transition:transform var(--dur)"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button class="btn-p" onclick="showEncuestaCreator()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nueva encuesta</button>
+      </div>
+      <div class="filter-panel" id="e-filter">
+        <div class="filter-row">
+          <div class="filter-group"><div class="filter-group-label">Período</div><div class="pills"><div class="pill on" onclick="tPeriod(this)">Completo</div><div class="pill" onclick="tPeriod(this)">Últimos 7 días</div><div class="pill" onclick="tPeriod(this)">Últimos 30 días</div><div class="pill" onclick="tPeriod(this)">Este año</div><div class="pill" onclick="tPeriod(this)">Personalizado</div></div></div>
+          <div class="filter-group"><div class="filter-group-label">País</div><div class="pills"><div class="pill on" onclick="tPeriod(this)">Todos</div><div class="pill" onclick="tPeriod(this)">México</div><div class="pill" onclick="tPeriod(this)">Argentina</div><div class="pill" onclick="tPeriod(this)">Colombia</div></div></div>
+          <div class="filter-group"><div class="filter-group-label">Comercio</div><div class="pills"><div class="pill on" onclick="tPeriod(this)">Todos</div><div class="pill" onclick="tPeriod(this)">Gasolinera Promo</div><div class="pill" onclick="tPeriod(this)">Supermercado Norte</div></div></div>
+        </div>
+        <div class="filter-actions"><button class="btn-s" style="font-size:12px;height:30px">Limpiar filtros</button><button class="btn-p" style="font-size:12px;height:30px" onclick="toggleEFilter()">Aplicar</button></div>
+      </div>
+      <div class="cards-grid" id="grid-encuestas"></div>
+    </div>
+  </div>
+
+  <!-- VIEW: ENCUESTA CREATOR (original from encuestas v3) -->
+  <div class="view" id="view-encuesta-creator">
+  <div class="ed-scroll">
+    <div class="ed-inner">
+
+      <!-- Identidad -->
+      <div class="sec" style="border-radius:var(--r-lg) var(--r-lg) 0 0">
+        <div class="sec-hd">
+          <span class="sec-hd-title">Identidad de la encuesta</span>
+          <span class="sec-hd-sub">Visible en Console</span>
+        </div>
+        <div class="sec-body">
+          <div class="field-grid-2">
+            <div class="field">
+              <label class="field-label">Nombre visible <span class="field-req">●</span></label>
+              <input class="fin" type="text" placeholder="ej. Encuesta de satisfacción Mayo" oninput="document.getElementById('ed-title').textContent=this.value||'Nueva encuesta'">
+              <span class="field-hint">Nombre legible que ven los operadores.</span>
+            </div>
+            <div class="field">
+              <label class="field-label">Slug (URL) <span class="field-req">●</span></label>
+              <input class="fin fin-mono" type="text" placeholder="encuesta-satisfaccion-mayo">
+              <span class="field-hint">Solo letras, números y guiones.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Descripción interna</label>
+            <textarea class="fin" rows="2" placeholder="Descripción opcional para el equipo…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Publicación -->
+      <div class="sec" style="border-top:none">
+        <div class="sec-hd">
+          <span class="sec-hd-title">Publicación</span>
+        </div>
+        <div class="sec-body">
+          <div class="field-grid-3">
+            <div class="field">
+              <label class="field-label">Fecha de inicio <span class="field-req">●</span></label>
+              <input class="fin" type="date" value="2026-05-19">
+            </div>
+            <div class="field">
+              <label class="field-label">Fecha de cierre</label>
+              <input class="fin" type="date">
+              <span class="field-hint">Opcional. Sin fecha = sin límite.</span>
+            </div>
+            <div class="field">
+              <label class="field-label">Estado al guardar</label>
+              <select class="fin fin-select">
+                <option>Activa al guardar</option>
+                <option>Guardar como borrador</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preguntas -->
+      <div class="sec" style="border-top:none;border-radius:0 0 var(--r-lg) var(--r-lg)">
+        <div class="pages-nav">
+          <div class="pages-tabs">
+            <div class="page-tab">Página 1</div>
+            <button class="page-add" onclick="return false">+ Página</button>
+          </div>
+          <span class="page-count" id="q-counter">1 pregunta · 1 página</span>
+        </div>
+        <div class="qlist" id="qlist">
+
+          <!-- Q1 -->
+          <div class="qi open">
+            <div class="qi-hd" onclick="togQ(this)">
+              <span class="qi-num">1</span>
+              <span class="qi-title">¿Te gusta?</span>
+              <span class="qi-type-tag">Opción única</span>
+              <svg class="qi-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              <div class="qi-actions" onclick="event.stopPropagation()">
+                <button class="q-act-btn" onclick="return false" title="Subir"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></button>
+                <button class="q-act-btn" onclick="return false" title="Bajar"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+                <button class="q-act-btn del" onclick="this.closest('.qi').remove()" title="Eliminar"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+              </div>
+            </div>
+            <div class="qi-body">
+              <div class="field">
+                <label class="field-label">Texto de la pregunta <span class="field-req">●</span></label>
+                <input class="fin" type="text" value="¿Te gusta?" oninput="this.closest('.qi').querySelector('.qi-title').textContent=this.value||'Pregunta sin título'">
+              </div>
+              <div class="field">
+                <label class="field-label">Tipo de respuesta</label>
+                <div class="type-grid" style="display:none">
+                  <div class="tp" onclick="selType(this,'Texto corto')"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="12" x2="15" y2="12"/></svg><div><div class="tp-name">Texto corto</div><div class="tp-desc">Una línea</div></div></div>
+                  <div class="tp" onclick="selType(this,'Texto largo')"><svg width="14" height="14" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="3" y1="14" x2="17" y2="14"/><line x1="3" y1="18" x2="13" y2="18"/></svg><div><div class="tp-name">Texto largo</div><div class="tp-desc">Párrafo libre</div></div></div>
+                  <div class="tp on" onclick="selType(this,'Opción única')"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg><div><div class="tp-name">Opción única</div><div class="tp-desc">Elegir una</div></div></div>
+                  <div class="tp" onclick="selType(this,'Opción múltiple')"><svg width="14" height="14" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div><div class="tp-name">Opción múltiple</div><div class="tp-desc">Elegir varias</div></div></div>
+                  <div class="tp" onclick="selType(this,'Desplegable')"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="2"/><polyline points="8 15 12 19 16 15"/><line x1="12" y1="10" x2="12" y2="19"/></svg><div><div class="tp-name">Desplegable</div><div class="tp-desc">Lista larga</div></div></div>
+                  <div class="tp" onclick="selType(this,'Calificación')"><svg width="14" height="14" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><div><div class="tp-name">Calificación</div><div class="tp-desc">Escala 1–3, 1–5 o 1–10</div></div></div>
+                  <div class="tp" onclick="selType(this,'Sí / No')"><svg width="14" height="14" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><div><div class="tp-name">Sí / No</div><div class="tp-desc">Binario simple</div></div></div>
+                  <div class="tp" onclick="selType(this,'Fecha')"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><div><div class="tp-name">Fecha</div><div class="tp-desc">Selector de fecha</div></div></div>
+                </div>
+                <div class="type-chip" style="display:flex">
+                  <div class="type-chip-inner">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+                    <span>Opción única</span>
+                  </div>
+                  <button class="type-chip-change" onclick="resetType(this)" type="button">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Cambiar tipo
+                  </button>
+                </div>
+              </div>
+              <!-- Extra: opciones (opción única, múltiple, desplegable) -->
+              <div class="type-extra show" data-extra="options">
+                <label class="field-label">Opciones de respuesta</label>
+                <div class="opts-list">
+                  <div class="opt-row">
+                    <span class="opt-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg></span>
+                    <input class="opt-input" type="text" value="Opción 1">
+                    <button class="opt-del" onclick="this.closest('.opt-row').remove()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                  </div>
+                  <div class="opt-row">
+                    <span class="opt-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></span>
+                    <input class="opt-input" type="text" value="Opción 2">
+                    <button class="opt-del" onclick="this.closest('.opt-row').remove()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                  </div>
+                  <div class="opt-row">
+                    <span class="opt-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></span>
+                    <input class="opt-input" type="text" value="Opción 3">
+                    <button class="opt-del" onclick="this.closest('.opt-row').remove()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                  </div>
+                </div>
+                <button class="add-opt-btn" onclick="addOpt(this)">
+                  <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Agregar opción
+                </button>
+              </div>
+              <!-- Extra: escala (calificación) -->
+              <div class="type-extra" data-extra="scale">
+                <label class="field-label">Rango de calificación</label>
+                <div class="scale-opts">
+                  <div class="scale-pill" onclick="selScale(this)">1 – 3</div>
+                  <div class="scale-pill on" onclick="selScale(this)">1 – 5</div>
+                  <div class="scale-pill" onclick="selScale(this)">1 – 10</div>
+                </div>
+              </div>
+              <label class="req-row">
+                <input type="checkbox" checked>
+                <span>Respuesta obligatoria</span>
+              </label>
+            </div>
+          </div>
+
+        </div><!-- /qlist -->
+        <div style="padding:4px 10px 10px">
+          <button class="add-q-cta" onclick="addQ()">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Agregar pregunta
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /ed-inner -->
+  </div>
+</div>
+
+</main>
+
+<script>
+// ═══ DATA ════════════════════════════════════════════════════════════════════
+const RULETAS = [
+  {id:1,name:'Ruleta Puntos Express',slug:'puntos-express',estado:'activa',giros:18,usuarios:14,fecha:'20 may — sin cierre',comercio:'Demo Nippy',pais:'Argentina'},
+  {id:2,name:'Demo Nippy — Mayo',slug:'demo-nippy-mayo',estado:'activa',giros:74,usuarios:61,fecha:'1 may — 31 may 2026',comercio:'Demo Nippy',pais:'Argentina'},
+  {id:3,name:'Nippy · Puntos Junio',slug:'nippy-puntos-junio',estado:'activa',giros:210,usuarios:198,fecha:'1 jun — 30 jun 2026',comercio:'Rappi',pais:'México'},
+  {id:4,name:'Nippy · Puntos Dolores',slug:'nippy-puntos-dolores',estado:'pausada',giros:0,usuarios:0,fecha:'1 abr — 30 abr 2026',comercio:'Demo Nippy',pais:'Argentina'},
+  {id:5,name:'RuletaAcciónDeCalle',slug:'ruleta-accion-de-calle',estado:'pausada',giros:0,usuarios:0,fecha:'15 mar — sin cierre',comercio:'Total Energies',pais:'Colombia'},
+  {id:6,name:'BENEFICIO-INTERACTIVO-JULIO',slug:'beneficio-interactivo-julio',estado:'borrador',giros:0,usuarios:0,fecha:'—',comercio:'Demo Nippy',pais:'Argentina'},
+  {id:7,name:'BENEFICIO-INTERACTIVO-JMRS',slug:'beneficio-interactivo-jmrs',estado:'borrador',giros:0,usuarios:0,fecha:'—',comercio:'Demo Nippy',pais:'Argentina'},
+  {id:8,name:'Nippy · Puntos Abril',slug:'nippy-puntos-abril',estado:'borrador',giros:0,usuarios:0,fecha:'—',comercio:'Demo Nippy',pais:'Argentina'},
+  {id:9,name:'Nippy · Día de la Madre',slug:'nippy-dia-de-la-madre',estado:'finalizada',giros:1840,usuarios:980,fecha:'1 may — 12 may 2026',comercio:'Demo Nippy',pais:'Argentina'},
+  {id:10,name:'Nippy · Puntos Marzo',slug:'nippy-puntos-marzo',estado:'finalizada',giros:920,usuarios:450,fecha:'1 mar — 31 mar 2026',comercio:'Rappi',pais:'México'},
+];
+const ENCUESTAS = [
+  {id:1,name:'Devoluciones Mayo MX',slug:'devoluciones-rt-mayo-mx',estado:'activa',desc:'Encuesta de satisfacción post-devolución para repartidores del mercado México.',respuestas:1248,objetivo:1600,pct:78,preguntas:4,fecha:'17 may 2024'},
+  {id:2,name:'Feedback Onboarding v2',slug:'feedback-onboarding-v2',estado:'pausada',desc:'Evaluación del proceso de registro para nuevos usuarios empresariales.',respuestas:412,objetivo:1000,pct:45,preguntas:12,fecha:'10 may 2024'},
+  {id:3,name:'Experiencia App iOS',slug:'experiencia-app-ios',estado:'activa',desc:'Recopilación de errores y sugerencias de UI para la nueva versión de iPhone.',respuestas:3590,objetivo:4000,pct:92,preguntas:8,fecha:'5 abr 2024'},
+  {id:4,name:'Sondeo Mercado Latam',slug:'sondeo-mercado-latam',estado:'borrador',desc:'Proyecto de investigación para expansión a Colombia y Perú.',respuestas:0,objetivo:0,pct:0,preguntas:0,fecha:null},
+];
+const RBADGE = {activa:'<span class="bdg bdg-green"><span class="bdg-dot"></span>Activa</span>',pausada:'<span class="bdg bdg-amber"><span class="bdg-dot"></span>Pausada</span>',borrador:'<span class="bdg bdg-muted"><span class="bdg-dot"></span>Borrador</span>',finalizada:'<span class="bdg bdg-red"><span class="bdg-dot"></span>Finalizada</span>'};
+const EBADGE = {activa:'<span class="bdg bdg-green"><span class="bdg-dot"></span>Activa</span>',pausada:'<span class="bdg bdg-amber"><span class="bdg-dot"></span>Pausada</span>',borrador:'<span class="bdg bdg-muted"><span class="bdg-dot"></span>Borrador</span>',finalizada:'<span class="bdg bdg-red"><span class="bdg-dot"></span>Finalizada</span>'};
+const RMENU = {
+  activa:`<div class="dd-item">Editar</div><div class="dd-item">Analytics</div><div class="dd-item">Copiar link</div><div class="dd-item">Duplicar</div><div class="dd-sep"></div><div class="dd-item" onclick="pausarRuleta(this)">Pausar</div><div class="dd-sep"></div><div class="dd-item danger">Eliminar</div>`,
+  pausada:`<div class="dd-item">Editar</div><div class="dd-item" onclick="reactivarRuleta(this)">Reactivar</div><div class="dd-item">Duplicar</div><div class="dd-sep"></div><div class="dd-item danger">Eliminar</div>`,
+  borrador:`<div class="dd-item" onclick="showRuletaCreator()">Continuar editando</div><div class="dd-item">Duplicar</div><div class="dd-sep"></div><div class="dd-item danger">Eliminar</div>`,
+  finalizada:`<div class="dd-item">Ver analytics</div><div class="dd-item">Duplicar</div><div class="dd-sep"></div><div class="dd-item danger">Eliminar</div>`,
+};
+
+// ═══ STATE ════════════════════════════════════════════════════════════════════
+let rTab='todas', rPais='todos', rComerc='todos', currentSection='ruletas';
+let eTab='todas';
+
+// ═══ NAV ══════════════════════════════════════════════════════════════════════
+function navTo(section){
+  currentSection=section;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.sb-it').forEach(it=>it.classList.remove('on'));
+  document.getElementById('view-'+section).classList.add('active');
+  const nav=document.getElementById('nav-'+section);if(nav)nav.classList.add('on');
+  // topbar
+  const root=document.getElementById('bc-root');
+  root.textContent=section==='ruletas'?'Ruletas':'Encuestas';
+  root.className='bc cur'; root.onclick=null;
+  document.getElementById('bc-sep2').style.display='none';
+  document.getElementById('bc-section').style.display='none';
+  document.getElementById('bc-sep3').style.display='none';
+  document.getElementById('bc-leaf').style.display='none';
+  document.getElementById('creator-actions').style.display='none';
+  document.getElementById('enc-creator-actions').style.display='none';
+  document.getElementById('topbar-brand').style.display='';
+  if(section==='ruletas')renderRuletas();
+  if(section==='encuestas')renderEncuestas();
+}
+
+function showCreatorTopbar(section, leafLabel, onDiscard){
+  const root=document.getElementById('bc-root');
+  root.className='bc'; root.onclick=()=>navTo(section);
+  root.textContent=section==='ruletas'?'Ruletas':'Encuestas';
+  document.getElementById('bc-sep2').style.display='none';
+  document.getElementById('bc-sep3').style.display='none';
+  document.getElementById('bc-leaf').style.display='';
+  document.getElementById('bc-leaf').textContent=leafLabel;
+  document.getElementById('bc-section').style.display='none';
+  document.getElementById('topbar-brand').style.display='none';
+  if(section==='ruletas'){
+    document.getElementById('creator-actions').style.display='flex';
+    document.getElementById('enc-creator-actions').style.display='none';
+    document.getElementById('creator-discard').onclick=onDiscard;
+  } else {
+    document.getElementById('creator-actions').style.display='none';
+    document.getElementById('enc-creator-actions').style.display='flex';
+    document.getElementById('enc-creator-discard').onclick=onDiscard;
+  }
+}
+
+// ═══ RULETAS ══════════════════════════════════════════════════════════════════
+function ruletasFiltered(){
+  const q=document.getElementById('r-search').value.toLowerCase().trim();
+  const map={activas:'activa',pausadas:'pausada',borradores:'borrador',finalizadas:'finalizada'};
+  return RULETAS.filter(r=>{
+    if(rTab!=='todas'&&r.estado!==map[rTab])return false;
+    if(q&&!r.name.toLowerCase().includes(q)&&!r.slug.includes(q))return false;
+    if(rPais!=='todos'&&r.pais.toLowerCase()!==rPais)return false;
+    if(rComerc!=='todos'&&r.comercio.toLowerCase()!==rComerc)return false;
+    return true;
+  });
+}
+function renderRuletas(){
+  const list=ruletasFiltered();
+  const activas=list.filter(r=>r.estado==='activa');
+  const resto=list.filter(r=>r.estado!=='activa');
+  document.getElementById('kpi-activas').textContent=RULETAS.filter(r=>r.estado==='activa').length;
+  document.getElementById('kpi-giros').textContent=RULETAS.reduce((s,r)=>s+r.giros,0).toLocaleString('es-AR');
+  document.getElementById('kpi-usuarios').textContent=RULETAS.reduce((s,r)=>s+r.usuarios,0).toLocaleString('es-AR');
+  const ga=document.getElementById('grid-activas');
+  const sa=document.getElementById('sec-activas');
+  sa.style.display=activas.length?'':'none';
+  ga.innerHTML=activas.map(r=>rCardFull(r)).join('')+'<div class="card-new" onclick="showRuletaCreator()"><div class="card-new-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div class="card-new-label">Nueva ruleta</div></div>';
+  const gc=document.getElementById('grid-compact');
+  const sr=document.getElementById('sec-resto');
+  if(!resto.length&&activas.length){sr.style.display='none';return;}
+  sr.style.display='';
+  if(!resto.length){gc.innerHTML='<div style="padding:32px;text-align:center;color:var(--t3);font-size:13px;grid-column:1/-1">Sin resultados.</div>';return;}
+  const lblmap={activa:'Activas',pausada:'Pausadas',borrador:'Borradores',finalizada:'Finalizadas'};
+  document.getElementById('sec-resto-label').textContent=[...new Set(resto.map(r=>r.estado))].map(e=>lblmap[e]).join(' · ');
+  gc.innerHTML=resto.map(r=>rCardCompact(r)).join('');
+}
+function rCardFull(r){
+  return`<div class="card" data-id="${r.id}"><div class="card-header"><div class="card-title-block"><div class="card-name">${r.name}</div><div class="card-slug">${r.slug}</div></div><div class="card-actions">${RBADGE[r.estado]}<div class="rel"><button class="more-btn" onclick="toggleDD(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button><div class="dropdown">${RMENU[r.estado]}</div></div></div></div><div class="card-body"><div><div class="card-stat-label">Giros totales</div><div class="card-stat-val">${r.giros.toLocaleString('es-AR')}</div></div><div><div class="card-stat-label">Usuarios únicos</div><div class="card-stat-val">${r.usuarios.toLocaleString('es-AR')}</div></div></div><div class="card-footer"><div class="card-meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>${r.fecha}</div><label class="toggle"><input type="checkbox" ${r.estado==='activa'?'checked':''} onchange="onToggleRuleta(this,${r.id})"><div class="toggle-track"></div><div class="toggle-thumb"></div></label></div></div>`;
+}
+function rCardCompact(r){
+  return`<div class="card-compact" data-id="${r.id}"><div class="card-compact-inner"><div class="card-compact-info"><div class="card-compact-name">${r.name}</div><div class="card-compact-slug">${r.slug}</div></div>${RBADGE[r.estado]}<div class="card-compact-actions"><div class="rel"><button class="more-btn" onclick="toggleDD(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button><div class="dropdown">${RMENU[r.estado]}</div></div>${r.estado==='pausada'?`<label class="toggle"><input type="checkbox" onchange="onToggleRuleta(this,${r.id})"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>`:''}</div></div></div>`;
+}
+function setRTab(el){document.querySelectorAll('#view-ruletas .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');rTab=el.dataset.tab;renderRuletas();}
+function toggleRFilter(){const p=document.getElementById('r-filter');const c=document.getElementById('rfchev');const o=p.classList.toggle('open');c.style.transform=o?'rotate(180deg)':'';}
+function applyRFilter(){document.getElementById('r-filter').classList.remove('open');document.getElementById('rfchev').style.transform='';renderRuletas();}
+function clearRFilter(){rPais='todos';rComerc='todos';document.querySelectorAll('#r-filter .pill').forEach(p=>p.classList.remove('on'));document.querySelectorAll('#r-filter .pill[data-val="todos"]').forEach(p=>p.classList.add('on'));renderRuletas();}
+function tPill(el,group){el.closest('.pills').querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));el.classList.add('on');if(group==='rpais')rPais=el.dataset.val;if(group==='rcomerc')rComerc=el.dataset.val;}
+function tPeriod(el){el.closest('.pills').querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));el.classList.add('on');}
+function onToggleRuleta(cb,id){const r=RULETAS.find(x=>x.id===id);if(r){r.estado=cb.checked?'activa':'pausada';renderRuletas();}}
+function pausarRuleta(el){const r=RULETAS.find(x=>x.id===parseInt(el.closest('[data-id]').dataset.id));if(r){r.estado='pausada';renderRuletas();}}
+function reactivarRuleta(el){const r=RULETAS.find(x=>x.id===parseInt(el.closest('[data-id]').dataset.id));if(r){r.estado='activa';renderRuletas();}}
+function toggleKpi(el){const was=el.classList.contains('on');document.querySelectorAll('.kpi').forEach(k=>k.classList.remove('on'));if(!was)el.classList.add('on');}
+
+// ═══ ENCUESTAS ════════════════════════════════════════════════════════════════
+function encFiltered(){
+  const q=document.getElementById('e-search').value.toLowerCase().trim();
+  const map={activas:'activa',pausadas:'pausada',borradores:'borrador',finalizadas:'finalizada'};
+  return ENCUESTAS.filter(e=>{
+    if(eTab!=='todas'&&e.estado!==map[eTab])return false;
+    if(q&&!e.name.toLowerCase().includes(q)&&!e.slug.includes(q))return false;
+    return true;
+  });
+}
+function renderEncuestas(){
+  const list=encFiltered();
+  const grid=document.getElementById('grid-encuestas');
+  grid.innerHTML=list.map(e=>eCard(e)).join('')+`<div class="card-new" onclick="showEncuestaCreator()"><div class="card-new-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div class="card-new-label">Nueva encuesta</div><div class="card-new-sub">Empezar desde cero</div></div>`;
+}
+function eCard(e){
+  if(e.estado==='borrador'){
+    return`<div class="card"><div class="card-header"><div class="card-title-block"><div class="card-name">${e.name}</div><div class="card-slug">${e.slug}</div></div><div class="card-actions">${EBADGE[e.estado]}<div class="rel"><button class="more-btn" onclick="toggleDD(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button><div class="dropdown"><div class="dd-item" onclick="showEncuestaCreator()">Continuar editando</div><div class="dd-item">Duplicar</div><div class="dd-sep"></div><div class="dd-item danger">Eliminar</div></div></div></div></div><div class="card-desc">${e.desc}</div><div class="card-draft-bar"><div class="card-draft-label"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>En edición · Sin respuestas</div><button class="btn-p" style="height:26px;font-size:11px;padding:0 10px" onclick="showEncuestaCreator()">Continuar editando</button></div><div class="card-footer"><div class="card-meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>${e.preguntas} preguntas</div></div></div>`;
+  }
+  return`<div class="card"><div class="card-header"><div class="card-title-block"><div class="card-name">${e.name}</div><div class="card-slug">${e.slug}</div></div><div class="card-actions">${EBADGE[e.estado]}<div class="rel"><button class="more-btn" onclick="toggleDD(this)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button><div class="dropdown"><div class="dd-item">Editar</div><div class="dd-item">Analytics</div><div class="dd-item">Copiar link</div><div class="dd-item">Duplicar</div><div class="dd-sep"></div><div class="dd-item danger">Eliminar</div></div></div></div></div><div class="card-desc">${e.desc}</div><div class="card-progress"><div class="progress-bar"><div class="progress-fill" style="width:${e.pct}%"></div></div><div class="progress-labels"><span class="progress-pct">${e.pct}% completado</span><span class="progress-obj">Objetivo: ${e.objetivo.toLocaleString('es-AR')}</span></div></div><div class="card-stats-row"><div class="card-stat-inline"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><strong>${e.respuestas.toLocaleString('es-AR')}</strong> respuestas</div></div><div class="card-footer"><div class="card-meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>${e.fecha}</div><div class="card-meta"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>${e.preguntas} preguntas</div></div></div>`;
+}
+function setETab(el){document.querySelectorAll('#view-encuestas .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');eTab=el.dataset.tab;renderEncuestas();}
+function toggleEFilter(){const p=document.getElementById('e-filter');const c=document.getElementById('efchev');const o=p.classList.toggle('open');c.style.transform=o?'rotate(180deg)':'';}
+
+// ═══ CREATORS NAV ═════════════════════════════════════════════════════════════
+function showRuletaCreator(){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-ruleta-creator').classList.add('active');
+  showCreatorTopbar('ruletas','Nueva ruleta',()=>navTo('ruletas'));
+  rResetCreator();
+}
+function showEncuestaCreator(){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-encuesta-creator').classList.add('active');
+  showCreatorTopbar('encuestas','Nueva encuesta',()=>navTo('encuestas'));
+}
+
+// ═══ DROPDOWNS ════════════════════════════════════════════════════════════════
+document.addEventListener('click',e=>{if(!e.target.closest('.more-btn'))document.querySelectorAll('.dropdown.open').forEach(d=>d.classList.remove('open'));});
+function toggleDD(btn){const dd=btn.nextElementSibling;const was=dd.classList.contains('open');document.querySelectorAll('.dropdown.open').forEach(d=>d.classList.remove('open'));if(!was)dd.classList.add('open');}
+
+// ═══ RULETA STEPPER ═══════════════════════════════════════════════════════════
+let rCur=1;
+const rStepLabels=['Información general','Reglas y límites','Premios'];
+function rGoStep(n){if(n>=rCur)return;rSetStep(n);}
+function rNextStep(){if(rCur<3)rSetStep(rCur+1);else{alert('Ruleta guardada.');navTo('ruletas');}}
+function rPrevStep(){if(rCur>1)rSetStep(rCur-1);}
+function rSetStep(n){
+  document.getElementById('rsc'+rCur).classList.remove('sc-active');
+  document.getElementById('rstep'+rCur).classList.remove('s-active');
+  if(n>rCur)rMarkDone(rCur);else rUnmarkDone(n);
+  rCur=n;
+  document.getElementById('rsc'+rCur).classList.add('sc-active');
+  document.getElementById('rstep'+rCur).classList.add('s-active');
+  document.getElementById('rstep'+rCur).classList.remove('s-done');
+  const sn=document.getElementById('rsn'+rCur);sn.style.cssText='';sn.textContent=rCur;
+  rUpdateFooter();window.scrollTo(0,0);
+}
+function rMarkDone(n){const s=document.getElementById('rstep'+n);s.classList.add('s-done');const sn=document.getElementById('rsn'+n);sn.style.cssText='stroke:#fff;display:flex;align-items:center;justify-content:center';sn.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>';}
+function rUnmarkDone(n){for(let i=n;i<=3;i++){document.getElementById('rstep'+i).classList.remove('s-done');const sn=document.getElementById('rsn'+i);sn.style.cssText='';sn.textContent=i;}}
+function rUpdateFooter(){
+  document.getElementById('rfooter-lbl').textContent='Paso '+rCur+' de 3 — '+rStepLabels[rCur-1];
+  document.getElementById('rbtn-back').style.display=rCur>1?'flex':'none';
+  const nb=document.getElementById('rbtn-next');
+  nb.innerHTML=rCur===3?'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:#fff"><path d="M20 6L9 17l-5-5"/></svg> Guardar ruleta':'Siguiente <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" style="stroke:#fff"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+}
+function rResetCreator(){rCur=1;rUpdateFooter();document.querySelectorAll('.sc-content').forEach((s,i)=>s.classList.toggle('sc-active',i===0));document.querySelectorAll('.step').forEach((s,i)=>{s.classList.toggle('s-active',i===0);s.classList.remove('s-done');const sn=s.querySelector('.step-num');sn.style.cssText='';sn.textContent=i+1;});}
+
+// ═══ SLUG ═════════════════════════════════════════════════════════════════════
+function autoSlug(v,id){document.getElementById(id).value=v.toLowerCase().replace(/[áàä]/g,'a').replace(/[éèë]/g,'e').replace(/[íìï]/g,'i').replace(/[óòö]/g,'o').replace(/[úùü]/g,'u').replace(/ñ/g,'n').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+
+// ═══ PREMIOS ══════════════════════════════════════════════════════════════════
+let pc=2;
+function addPrize(){pc++;const d=document.createElement('div');d.className='prize-card';d.innerHTML=`<div class="prize-header"><span class="prize-num">#${pc}</span><span class="prize-name-disp">Nuevo premio</span><span class="prize-prob-disp warn">0%</span><div class="prize-actions"><button class="icon-btn danger" onclick="removePrize(this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg></button></div></div><div class="prize-body"><div class="field"><div class="field-label">Nombre</div><input type="text" placeholder="ej. 50 puntos" oninput="this.closest('.prize-card').querySelector('.prize-name-disp').textContent=this.value||'Nuevo premio'"></div><div class="field"><div class="field-label">Probabilidad (%)</div><input type="number" min="0" max="100" value="0" oninput="updateProb()"></div><div class="field"><div class="field-label">Stock</div><input type="number" min="0" placeholder="Ilimitado"></div><div class="field"><div class="field-label">Tipo</div><select><option>Puntos</option><option>Producto físico</option><option>Cupón</option></select></div><div class="field"><div class="field-label">Valor / puntos</div><input type="number" min="0" placeholder="0"></div><div class="field"><div class="field-label">Fracción de batería</div><input type="number" min="1" value="1"></div></div>`;document.getElementById('prize-list').appendChild(d);updateProb();}
+function removePrize(btn){btn.closest('.prize-card').remove();updateProb();}
+function updateProb(){const inputs=document.querySelectorAll('#prize-list .prize-body .field:nth-child(2) input[type="number"]');let total=0;inputs.forEach(i=>total+=parseFloat(i.value)||0);const bar=document.getElementById('pbar'),val=document.getElementById('ptv'),hint=document.getElementById('phint'),wrap=document.getElementById('prob-total-wrap');bar.style.width=Math.min(total,100)+'%';if(total===100){bar.className='prob-fill';val.className='prob-total-val ok';wrap.style.cssText='border:.5px solid var(--green-b);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:14px;background:linear-gradient(135deg,var(--green-s),rgba(22,163,74,.04))';hint.textContent='Probabilidad completa.';}else if(total>100){bar.className='prob-fill bad';val.className='prob-total-val bad';wrap.style.cssText='border:.5px solid var(--red-b);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:14px;background:linear-gradient(135deg,var(--red-s),rgba(220,38,38,.04))';hint.textContent='La suma supera el 100%.';}else{bar.className='prob-fill warn';val.className='prob-total-val warn';wrap.style.cssText='border:.5px solid var(--amber-b);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:14px;background:linear-gradient(135deg,var(--amber-s),rgba(217,119,6,.04))';hint.textContent='Faltan '+(100-total).toFixed(0)+'% para el 100%. El '+(100-total).toFixed(0)+'% restante serán giros sin premio.';}val.textContent=total.toFixed(0)+'%';document.querySelectorAll('#prize-list .prize-prob-disp').forEach((el,i)=>{const v=parseFloat(inputs[i]?.value)||0;el.textContent=v+'%';el.className='prize-prob-disp '+(total>100?'bad':v>0?'ok':'warn');});}
+
+// ═══ AGENTE ═══════════════════════════════════════════════════════════════════
+function toggleAgent(){document.getElementById('agent-modal').classList.toggle('open');}
+function sendAgent(){const input=document.getElementById('agent-input');const msg=input.value.trim();if(!msg)return;const msgs=document.getElementById('agent-messages');msgs.innerHTML+=`<div class="agent-msg from-user">${msg}</div>`;input.value='';msgs.scrollTop=msgs.scrollHeight;const replies=['Analizando los datos de tus ruletas activas...','Los giros totales aumentaron un 12% esta semana.','¿Necesitás un resumen ejecutivo para Diego?','Encontré 2 ruletas con probabilidad total menor al 100%.'];setTimeout(()=>{msgs.innerHTML+=`<div class="agent-msg from-agent">${replies[Math.floor(Math.random()*replies.length)]}</div>`;msgs.scrollTop=msgs.scrollHeight;},800);}
+
+// ═══ ENCUESTA EDITOR FUNCTIONS (original) ════════════════════════════════════
+let qN=1;
+
+const typeIcons={
+  'Texto corto':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="8" x2="21" y2="8"/><line x1="3" y1="12" x2="15" y2="12"/></svg>',
+  'Texto largo':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="3" y1="14" x2="17" y2="14"/><line x1="3" y1="18" x2="13" y2="18"/></svg>',
+  'Opción única':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>',
+  'Opción múltiple':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  'Desplegable':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="5" rx="2"/><polyline points="8 15 12 19 16 15"/><line x1="12" y1="10" x2="12" y2="19"/></svg>',
+  'Calificación':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  'Sí / No':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  'Fecha':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>'
+};
+
+function togQ(hd){
+  const item=hd.closest('.qi');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.qi').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+function selType(el,type){
+  const item=el.closest('.qi');
+  const grid=el.closest('.type-grid');
+  // Mark selected
+  grid.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  // Update header badge
+  item.querySelector('.qi-type-tag').textContent=type;
+  // Hide grid, show chip
+  grid.style.display='none';
+  let chip=item.querySelector('.type-chip');
+  if(!chip){
+    chip=document.createElement('div');
+    chip.className='type-chip';
+    grid.parentNode.insertBefore(chip,grid.nextSibling);
+  }
+  chip.innerHTML=`
+    <div class="type-chip-inner">
+      ${typeIcons[type]||''}
+      <span>${type}</span>
+    </div>
+    <button class="type-chip-change" onclick="resetType(this)" type="button">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      Cambiar tipo
+    </button>`;
+  chip.style.display='flex';
+  // Show/hide extras
+  const needsOpts=['Opción única','Opción múltiple','Desplegable'].includes(type);
+  const needsScale=type==='Calificación';
+  const optsEl=item.querySelector('[data-extra="options"]');
+  const scaleEl=item.querySelector('[data-extra="scale"]');
+  if(optsEl){
+    optsEl.classList.toggle('show',needsOpts);
+    if(needsOpts){
+      optsEl.querySelectorAll('.opt-row').forEach((r,i)=>{
+        const ico=r.querySelector('.opt-icon');
+        if(type==='Opción única'){
+          ico.innerHTML=i===0
+            ?'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4" fill="var(--blue)"/></svg>'
+            :'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--t3)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/></svg>';
+        } else if(type==='Opción múltiple'){
+          ico.innerHTML=i===0
+            ?'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>'
+            :'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--t3)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>';
+        } else {
+          ico.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--t3)" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/></svg>';
+        }
+      });
+    }
+  }
+  if(scaleEl) scaleEl.classList.toggle('show',needsScale);
+}
+
+function resetType(btn){
+  const item=btn.closest('.qi');
+  const chip=btn.closest('.type-chip');
+  const grid=item.querySelector('.type-grid');
+  // Deselect all pills
+  grid.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+  // Reset header badge
+  item.querySelector('.qi-type-tag').textContent='Sin tipo';
+  // Show grid, hide chip
+  grid.style.display='';
+  chip.style.display='none';
+  // Hide extras
+  const optsEl=item.querySelector('[data-extra="options"]');
+  const scaleEl=item.querySelector('[data-extra="scale"]');
+  if(optsEl) optsEl.classList.remove('show');
+  if(scaleEl) scaleEl.classList.remove('show');
+}
+
+function addOpt(btn){
+  const list=btn.previousElementSibling;
+  const count=list.querySelectorAll('.opt-row').length;
+  const row=document.createElement('div');
+  row.className='opt-row';
+  row.innerHTML=`<span class="opt-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--t3)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/></svg></span><input class="opt-input" type="text" placeholder="Opción ${count+1}"><button class="opt-del" onclick="this.closest('.opt-row').remove()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+  list.appendChild(row);
+  row.querySelector('input').focus();
+}
+
+function selScale(el){
+  el.closest('.scale-opts').querySelectorAll('.scale-pill').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function addQ(){
+  qN++;
+  const list=document.getElementById('qlist');
+  const div=document.createElement('div');
+  div.className='qi open';
+  div.innerHTML=`
+    <div class="qi-hd" onclick="togQ(this)">
+      <span class="qi-num">${qN}</span>
+      <span class="qi-title">Pregunta sin título</span>
+      <span class="qi-type-tag">Texto corto</span>
+      <svg class="qi-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      <div class="qi-actions" onclick="event.stopPropagation()">
+        <button class="q-act-btn" onclick="return false" title="Subir"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></button>
+        <button class="q-act-btn" onclick="return false" title="Bajar"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="q-act-btn del" onclick="this.closest('.qi').remove()" title="Eliminar"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+      </div>
+    </div>
+    <div class="qi-body">
+      <div class="field">
+        <label class="field-label">Texto de la pregunta <span class="field-req">●</span></label>
+        <input class="fin" type="text" placeholder="Escribí la pregunta…" oninput="this.closest('.qi').querySelector('.qi-title').textContent=this.value||'Pregunta sin título'">
+      </div>
+      <div class="field">
+        <label class="field-label">Tipo de respuesta</label>
+        <div class="type-grid">
+          <div class="tp on" onclick="selType(this,'Texto corto')">${typeIcons['Texto corto']}<div><div class="tp-name">Texto corto</div><div class="tp-desc">Una línea</div></div></div>
+          <div class="tp" onclick="selType(this,'Texto largo')">${typeIcons['Texto largo']}<div><div class="tp-name">Texto largo</div><div class="tp-desc">Párrafo libre</div></div></div>
+          <div class="tp" onclick="selType(this,'Opción única')">${typeIcons['Opción única']}<div><div class="tp-name">Opción única</div><div class="tp-desc">Elegir una</div></div></div>
+          <div class="tp" onclick="selType(this,'Opción múltiple')">${typeIcons['Opción múltiple']}<div><div class="tp-name">Opción múltiple</div><div class="tp-desc">Elegir varias</div></div></div>
+          <div class="tp" onclick="selType(this,'Desplegable')">${typeIcons['Desplegable']}<div><div class="tp-name">Desplegable</div><div class="tp-desc">Lista larga</div></div></div>
+          <div class="tp" onclick="selType(this,'Calificación')">${typeIcons['Calificación']}<div><div class="tp-name">Calificación</div><div class="tp-desc">Escala 1–3, 1–5 o 1–10</div></div></div>
+          <div class="tp" onclick="selType(this,'Sí / No')">${typeIcons['Sí / No']}<div><div class="tp-name">Sí / No</div><div class="tp-desc">Binario simple</div></div></div>
+          <div class="tp" onclick="selType(this,'Fecha')">${typeIcons['Fecha']}<div><div class="tp-name">Fecha</div><div class="tp-desc">Selector de fecha</div></div></div>
+        </div>
+      </div>
+      <div class="type-extra" data-extra="options">
+        <label class="field-label">Opciones de respuesta</label>
+        <div class="opts-list">
+          <div class="opt-row"><span class="opt-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--t3)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/></svg></span><input class="opt-input" type="text" placeholder="Opción 1"><button class="opt-del" onclick="this.closest('.opt-row').remove()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+          <div class="opt-row"><span class="opt-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="var(--t3)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/></svg></span><input class="opt-input" type="text" placeholder="Opción 2"><button class="opt-del" onclick="this.closest('.opt-row').remove()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+        </div>
+        <button class="add-opt-btn" onclick="addOpt(this)"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Agregar opción</button>
+      </div>
+      <div class="type-extra" data-extra="scale">
+        <label class="field-label">Rango de calificación</label>
+        <div class="scale-opts">
+          <div class="scale-pill" onclick="selScale(this)">1 – 3</div>
+          <div class="scale-pill on" onclick="selScale(this)">1 – 5</div>
+          <div class="scale-pill" onclick="selScale(this)">1 – 10</div>
+        </div>
+      </div>
+      <label class="req-row"><input type="checkbox" checked><span>Respuesta obligatoria</span></label>
+    </div>`;
+  document.querySelectorAll('.qi').forEach(i=>i.classList.remove('open'));
+  list.appendChild(div);
+  div.querySelector('.fin').focus();
+}
+
+// ═══ INIT ═════════════════════════════════════════════════════════════════════
+navTo('ruletas');
+</script>
+</body>
+</html>
